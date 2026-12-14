@@ -8,36 +8,47 @@
   :root{
     --accent: #6ea8dc;          /* 柔和浅蓝 */
     --accent-2: #a89ae8;        /* 柔和浅紫 */
+    --accent-3: #e3b866;        /* 柔和琥珀（仅用于星标） */
     --accent-soft: rgba(110,168,220,.14);
     --accent2-soft: rgba(168,154,232,.14);
-    --glass-bg: rgba(255,255,255,.55);
+    --accent3-soft: rgba(227,184,102,.16);
+    --glass-bg: rgba(255,255,255,.58);
     --glass-bg-2: rgba(255,255,255,.38);
-    --glass-border: rgba(255,255,255,.65);
+    --glass-border: rgba(110,140,200,.30);
+    --glass-border-soft: rgba(110,140,200,.16);
     --text: #2b3140;
     --text-sub: #6b7280;
-    --shadow-1: 0 4px 16px rgba(110,140,200,.10);
-    --shadow-2: 0 14px 40px rgba(110,140,200,.16);
+    --text-faint: #98a1b3;
+    --shadow-1: 0 4px 18px rgba(110,140,200,.16);
+    --shadow-2: 0 14px 42px rgba(110,140,200,.24);
     --page-bg-a: #eaf2fb;
     --page-bg-b: #f2edfa;
     --page-bg-c: #fdfefe;
+    --rail: rgba(110,140,200,.22);
   }
   html[data-theme="dark"]{
     --accent: #8db9e8;
     --accent-2: #b3a5f0;
+    --accent-3: #e8c988;
     --accent-soft: rgba(141,185,232,.16);
     --accent2-soft: rgba(179,165,240,.16);
-    --glass-bg: rgba(30,36,52,.55);
+    --accent3-soft: rgba(232,201,136,.16);
+    --glass-bg: rgba(30,36,52,.58);
     --glass-bg-2: rgba(30,36,52,.36);
-    --glass-border: rgba(255,255,255,.10);
+    --glass-border: rgba(255,255,255,.14);
+    --glass-border-soft: rgba(255,255,255,.08);
     --text: #e3e8f2;
     --text-sub: #9aa5bd;
+    --text-faint: #6f7a92;
     --shadow-1: 0 4px 16px rgba(0,0,0,.22);
     --shadow-2: 0 14px 40px rgba(0,0,0,.34);
     --page-bg-a: #12161f;
     --page-bg-b: #191d2b;
     --page-bg-c: #0e1119;
+    --rail: rgba(255,255,255,.12);
   }
   *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
   body{
     font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
     color:var(--text);
@@ -45,10 +56,86 @@
       radial-gradient(1100px 620px at 12% -8%, var(--page-bg-a) 0%, transparent 60%),
       radial-gradient(1000px 560px at 96% 18%, var(--page-bg-b) 0%, transparent 58%),
       var(--page-bg-c);
+    background-attachment:fixed;
     min-height:100vh;
     transition: background .5s ease, color .35s ease;
   }
-  .wrap{max-width:1060px;margin:0 auto;padding:0 24px 90px}
+  [id]{scroll-margin-top:84px}
+
+  /* ===== 整体布局：左侧目录 + 右侧内容 ===== */
+  .shell{
+    max-width:1330px;margin:0 auto;padding:0 28px 90px;
+    display:flex;align-items:flex-start;gap:44px;
+  }
+  .toc-col{width:196px;flex-shrink:0;position:sticky;top:96px}
+  .content{flex:1;min-width:0;max-width:1060px}
+
+  /* ===== 目录（TOC） ===== */
+  .toc{
+    padding:20px 16px 16px;border-radius:24px;
+    background:var(--glass-bg-2);border:1px solid var(--glass-border-soft);
+    backdrop-filter:blur(16px) saturate(1.2);-webkit-backdrop-filter:blur(16px) saturate(1.2);
+    box-shadow:var(--shadow-1);
+  }
+  .toc-head{display:flex;align-items:center;justify-content:space-between;padding:0 6px 12px}
+  .toc-title{font-size:11px;font-weight:700;letter-spacing:2.5px;color:var(--text-faint)}
+  .toc-pct{font-size:11px;font-weight:600;color:var(--accent);font-variant-numeric:tabular-nums}
+  .toc-bar{height:3px;border-radius:99px;background:var(--rail);overflow:hidden;margin:0 6px 14px}
+  .toc-bar i{display:block;height:100%;width:0;border-radius:99px;
+    background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width .15s linear}
+  .toc-list{position:relative;display:flex;flex-direction:column;gap:1px}
+  .toc-list::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:1px;background:var(--rail)}
+  .toc-list a{
+    position:relative;display:flex;align-items:center;gap:10px;
+    padding:7px 8px 7px 6px;border-radius:12px;text-decoration:none;
+    color:var(--text-sub);font-size:13px;line-height:1.2;white-space:nowrap;
+    transition:background .22s ease,color .22s ease;
+  }
+  .toc-list a .dot{
+    position:relative;z-index:1;flex-shrink:0;width:11px;height:11px;border-radius:50%;
+    background:var(--page-bg-c);border:1.5px solid var(--rail);
+    transition:all .28s cubic-bezier(.2,.8,.3,1);
+  }
+  .toc-list a span{flex:1;overflow:hidden;text-overflow:ellipsis}
+  .toc-list a em{font-style:normal;font-size:11px;color:var(--text-faint);font-variant-numeric:tabular-nums}
+  .toc-list a.lv2{padding-left:26px;font-size:12.5px;color:var(--text-faint)}
+  .toc-list a.lv2 .dot{width:7px;height:7px;margin-left:2px;border-width:1.5px}
+  .toc-list a:hover{background:var(--accent-soft);color:var(--text)}
+  .toc-list a:hover .dot{border-color:var(--accent)}
+  .toc-list a.active{background:var(--accent-soft);color:var(--accent);font-weight:600}
+  .toc-list a.active .dot{
+    background:var(--accent);border-color:var(--accent);
+    box-shadow:0 0 0 4px var(--accent-soft);
+    transform:scale(1.12);
+  }
+  .toc-list a.lv2.active{background:transparent;font-weight:600;color:var(--accent)}
+  .toc-list a.lv2.active .dot{box-shadow:0 0 0 3px var(--accent-soft)}
+  .toc-list a.parent{color:var(--text)}
+  .toc-list a.parent .dot{border-color:var(--accent)}
+  .toc-list a.muted{opacity:.32;pointer-events:none}
+  .toc-foot{margin-top:12px;padding:10px 6px 0;border-top:1px solid var(--glass-border-soft);
+    font-size:11px;color:var(--text-faint);letter-spacing:.5px}
+  @media (max-width:1180px){.toc-col{display:none}}
+
+  /* ===== 移动端横向目录 ===== */
+  .toc-mobile{
+    display:none;position:sticky;top:0;z-index:40;
+    margin:0 -28px;padding:10px 28px;
+    background:var(--glass-bg);border-bottom:1px solid var(--glass-border-soft);
+    backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);
+    overflow-x:auto;scrollbar-width:none;
+  }
+  .toc-mobile::-webkit-scrollbar{display:none}
+  .toc-mobile .m-list{display:flex;gap:8px;width:max-content}
+  .toc-mobile a{
+    padding:6px 14px;border-radius:999px;font-size:12.5px;text-decoration:none;white-space:nowrap;
+    color:var(--text-sub);background:var(--glass-bg-2);border:1px solid var(--glass-border-soft);
+    transition:all .22s ease;
+  }
+  .toc-mobile a.active{color:#fff;background:linear-gradient(120deg,var(--accent),var(--accent-2));border-color:transparent}
+  @media (max-width:1180px){.toc-mobile{display:block}}
+  @media (max-width:1180px){.shell{padding:0 28px 70px;display:block}}
+  @media (max-width:1180px){.content{max-width:none}}
 
   /* ===== 顶栏 ===== */
   .topbar{display:flex;justify-content:space-between;align-items:center;padding:26px 0 8px}
@@ -71,17 +158,18 @@
     background:var(--glass-bg);border:1px solid var(--glass-border);
     backdrop-filter:blur(22px) saturate(1.3);-webkit-backdrop-filter:blur(22px) saturate(1.3);
     box-shadow:var(--shadow-2);position:relative;overflow:hidden;
+    display:flex;align-items:center;justify-content:space-between;gap:36px;
   }
   .hero::before{content:"";position:absolute;top:-70px;right:-60px;width:240px;height:240px;border-radius:50%;
     background:radial-gradient(circle,var(--accent2-soft),transparent 70%);pointer-events:none}
   .hero::after{content:"";position:absolute;bottom:-80px;left:-40px;width:220px;height:220px;border-radius:50%;
     background:radial-gradient(circle,var(--accent-soft),transparent 70%);pointer-events:none}
+  .hero-left{flex:1;position:relative;z-index:1}
   .hero h1{font-size:34px;font-weight:700;letter-spacing:1px}
   .hero h1 span{
     background:linear-gradient(120deg,var(--accent),var(--accent-2));
     -webkit-background-clip:text;background-clip:text;color:transparent;
   }
-  .hero p{margin-top:14px;color:var(--text-sub);line-height:1.9;font-size:15px;max-width:680px}
   .hero .links{margin-top:22px;display:flex;gap:12px;flex-wrap:wrap}
   .pill{
     display:inline-flex;align-items:center;gap:8px;padding:9px 18px;border-radius:999px;
@@ -91,52 +179,155 @@
   }
   .pill:hover{transform:translateY(-3px);box-shadow:var(--shadow-2)}
   .pill b{color:var(--accent)}
+  .avatar-wrap{
+    position:relative;z-index:1;flex-shrink:0;padding:8px;border-radius:36px;
+    background:var(--glass-bg-2);border:1px solid var(--glass-border);
+    backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+    box-shadow:var(--shadow-1);
+    transition:transform .35s cubic-bezier(.2,.8,.3,1),box-shadow .35s ease;
+  }
+  .avatar-wrap:hover{transform:translateY(-5px) rotate(1deg);box-shadow:var(--shadow-2)}
+  .avatar{
+    width:172px;height:172px;border-radius:28px;object-fit:cover;object-position:center 20%;display:block;
+  }
+  @media (max-width:720px){
+    .hero{flex-direction:column-reverse;text-align:center;padding:32px 24px}
+    .hero h1{font-size:26px}
+    .hero .links{justify-content:center}
+    .avatar{width:140px;height:140px}
+  }
 
-  /* ===== 分区标题 ===== */
-  .sec-title{margin:52px 0 20px;display:flex;align-items:baseline;gap:14px}
-  .sec-title h2{font-size:21px;font-weight:700}
-  .sec-title small{color:var(--text-sub);font-size:13px}
+  /* ===== 一级分区标题 ===== */
+  .sec-head{margin:64px 0 22px;display:flex;align-items:center;gap:14px}
+  .sec-head .s-ico{
+    width:42px;height:42px;border-radius:14px;display:grid;place-items:center;font-size:19px;
+    background:linear-gradient(135deg,var(--accent-soft),var(--accent2-soft));
+    border:1px solid var(--glass-border);flex-shrink:0;
+  }
+  .sec-head h2{font-size:22px;font-weight:700;letter-spacing:.5px}
+  .sec-head .s-count{
+    font-size:11.5px;padding:4px 11px;border-radius:999px;font-weight:600;
+    background:var(--accent-soft);color:var(--accent);letter-spacing:.4px;
+  }
+  .sec-head .s-line{flex:1;height:1px;background:linear-gradient(90deg,var(--glass-border),transparent)}
 
-  /* ===== 卡片网格 ===== */
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+  /* ===== 筛选条 ===== */
+  .filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:26px}
+  .chip{
+    display:inline-flex;align-items:center;gap:7px;padding:8px 16px;border-radius:999px;cursor:pointer;
+    font-size:13px;font-family:inherit;color:var(--text-sub);
+    background:var(--glass-bg-2);border:1px solid var(--glass-border-soft);
+    backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+    transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .chip em{font-style:normal;font-size:11px;opacity:.7;font-variant-numeric:tabular-nums}
+  .chip:hover{color:var(--text);border-color:var(--glass-border);transform:translateY(-2px)}
+  .chip.active{
+    color:#fff;border-color:transparent;
+    background:linear-gradient(120deg,var(--accent),var(--accent-2));
+    box-shadow:var(--shadow-1);
+  }
+  .chip.active em{opacity:.9}
+
+  /* ===== 二级分组标题 ===== */
+  .tool-group{margin-top:38px;transition:opacity .3s ease, transform .3s ease}
+  .tool-group[hidden]{display:none}
+  .ghead{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+  .ghead .g-no{
+    font-size:12px;font-weight:800;letter-spacing:1px;font-variant-numeric:tabular-nums;
+    background:linear-gradient(120deg,var(--accent),var(--accent-2));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .ghead h3{font-size:15px;font-weight:700;letter-spacing:.6px}
+  .ghead .g-count{font-size:11.5px;color:var(--text-faint);font-variant-numeric:tabular-nums}
+  .ghead .g-line{flex:1;height:1px;background:linear-gradient(90deg,var(--glass-border),transparent)}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
   .card{
-    padding:22px 22px 20px;border-radius:22px;position:relative;
+    padding:22px 22px 20px;border-radius:22px;position:relative;overflow:hidden;
     background:var(--glass-bg);border:1px solid var(--glass-border);
     backdrop-filter:blur(18px) saturate(1.25);-webkit-backdrop-filter:blur(18px) saturate(1.25);
     box-shadow:var(--shadow-1);
-    transition:transform .3s cubic-bezier(.2,.8,.3,1), box-shadow .3s ease;
+    transition:transform .3s cubic-bezier(.2,.8,.3,1), box-shadow .3s ease, border-color .3s ease;
     display:flex;flex-direction:column;
   }
-  .card:hover{transform:translateY(-6px) rotateX(2deg);box-shadow:var(--shadow-2)}
-  .card .tag-row{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
-  .tag{font-size:11.5px;padding:4px 11px;border-radius:999px;
-    background:var(--accent-soft);color:var(--accent);font-weight:600;letter-spacing:.4px}
+  .card::before{
+    content:"";position:absolute;left:0;top:0;bottom:0;width:3px;
+    background:linear-gradient(180deg,var(--accent),var(--accent-2));
+    opacity:0;transition:opacity .3s ease;
+  }
+  .card:hover{transform:translateY(-6px) rotateX(2deg);box-shadow:var(--shadow-2);border-color:var(--accent)}
+  .card:hover::before{opacity:1}
+  .card .tag-row{display:flex;gap:7px;margin-bottom:12px;flex-wrap:wrap;align-items:center}
+  .tag{font-size:11.5px;padding:4px 10px;border-radius:8px;
+    background:var(--accent-soft);color:var(--accent);font-weight:600;letter-spacing:.3px}
   .tag.purple{background:var(--accent2-soft);color:var(--accent-2)}
-  .card h3{font-size:15.5px;font-weight:650;margin-bottom:8px;letter-spacing:.3px}
+  .tag.gold{background:var(--accent3-soft);color:var(--accent-3);margin-left:auto}
+  .card h3{font-size:15.5px;font-weight:650;margin-bottom:8px;letter-spacing:.3px;line-height:1.45}
   .card h3 a{color:var(--text);text-decoration:none}
   .card h3 a:hover{color:var(--accent)}
   .card p{font-size:13px;color:var(--text-sub);line-height:1.75;flex:1}
-  .card .meta{margin-top:14px;font-size:12px;color:var(--text-sub);display:flex;gap:12px;align-items:center}
-  .card .meta .lang{display:inline-flex;align-items:center;gap:5px}
-  .card .meta .lang i{width:9px;height:9px;border-radius:50%;background:var(--accent);display:inline-block}
+  .card p a{color:var(--accent);text-decoration:none}
+  .card p a:hover{text-decoration:underline}
+  .card .meta{margin-top:14px;padding-top:12px;border-top:1px solid var(--glass-border-soft);
+    font-size:12px;color:var(--text-sub);display:flex;gap:12px;align-items:center;justify-content:space-between}
+  .card .meta .lang{display:inline-flex;align-items:center;gap:6px}
+  .card .meta .lang i{width:8px;height:8px;border-radius:50%;background:var(--accent);display:inline-block}
   .card .meta .lang.p i{background:var(--accent-2)}
+  .card .meta .when{color:var(--text-faint);font-variant-numeric:tabular-nums}
 
-  /* ===== 论文列表 ===== */
+  /* ===== 论文 ===== */
+  .pgroup{margin-top:34px}
   .papers{display:flex;flex-direction:column;gap:14px}
   .paper{
-    padding:20px 24px;border-radius:20px;
+    display:flex;gap:22px;align-items:flex-start;padding:22px 26px;border-radius:20px;
     background:var(--glass-bg);border:1px solid var(--glass-border);
     backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
     box-shadow:var(--shadow-1);
-    transition:transform .28s ease, box-shadow .28s ease;
+    transition:transform .28s ease, box-shadow .28s ease, border-color .28s ease;
   }
-  .paper:hover{transform:translateY(-4px);box-shadow:var(--shadow-2)}
-  .paper .ptag{display:inline-block;font-size:11.5px;padding:3px 10px;border-radius:999px;margin-bottom:8px;
-    background:var(--accent2-soft);color:var(--accent-2);font-weight:600}
-  .paper h3{font-size:15px;font-weight:650;line-height:1.55}
+  .paper:hover{transform:translateY(-4px);box-shadow:var(--shadow-2);border-color:var(--accent)}
+  .paper .p-year{
+    flex-shrink:0;width:62px;text-align:center;padding-top:2px;
+    font-size:20px;font-weight:700;letter-spacing:.5px;font-variant-numeric:tabular-nums;
+    background:linear-gradient(120deg,var(--accent),var(--accent-2));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .paper .p-year small{display:block;margin-top:4px;font-size:10.5px;font-weight:600;letter-spacing:1px;
+    color:var(--text-faint);-webkit-text-fill-color:var(--text-faint)}
+  .paper .p-body{flex:1;min-width:0}
+  .paper .ptag{display:inline-block;font-size:11.5px;padding:3px 10px;border-radius:8px;margin-bottom:9px;
+    background:var(--accent2-soft);color:var(--accent-2);font-weight:600;letter-spacing:.3px}
+  .paper h3{font-size:15px;font-weight:650;line-height:1.6}
   .paper h3 a{color:var(--text);text-decoration:none;border-bottom:1px dashed transparent}
   .paper h3 a:hover{color:var(--accent);border-bottom-color:var(--accent)}
-  .paper .venue{margin-top:6px;font-size:12.5px;color:var(--text-sub)}
+  .paper .venue{margin-top:7px;font-size:12.5px;color:var(--text-sub);line-height:1.6}
+  .paper .p-links{margin-top:11px;display:flex;gap:8px;flex-wrap:wrap}
+  .paper .p-links a{
+    font-size:11.5px;padding:4px 11px;border-radius:999px;text-decoration:none;
+    color:var(--text-sub);border:1px solid var(--glass-border-soft);
+    transition:all .22s ease;
+  }
+  .paper .p-links a:hover{color:var(--accent);border-color:var(--accent);background:var(--accent-soft)}
+  @media (max-width:620px){
+    .paper{flex-direction:column;gap:10px;padding:20px}
+    .paper .p-year{width:auto;text-align:left;display:flex;align-items:baseline;gap:10px}
+    .paper .p-year small{margin-top:0}
+  }
+
+  /* ===== Elsewhere ===== */
+  .elsewhere{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px}
+  .ew{
+    display:flex;flex-direction:column;gap:6px;padding:20px 22px;border-radius:18px;text-decoration:none;
+    background:var(--glass-bg);border:1px solid var(--glass-border);
+    backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+    box-shadow:var(--shadow-1);color:var(--text);
+    transition:transform .28s ease, box-shadow .28s ease, border-color .28s ease;
+  }
+  .ew:hover{transform:translateY(-4px);box-shadow:var(--shadow-2);border-color:var(--accent)}
+  .ew .ew-name{font-size:15px;font-weight:650;display:flex;align-items:center;justify-content:space-between}
+  .ew .ew-name i{font-style:normal;font-size:13px;color:var(--accent);opacity:.6;transition:transform .28s ease, opacity .28s ease}
+  .ew:hover .ew-name i{transform:translate(2px,-2px);opacity:1}
 
   /* ===== 页脚 ===== */
   footer{margin-top:70px;text-align:center;color:var(--text-sub);font-size:12.5px;line-height:2}
@@ -148,181 +339,336 @@
   .secret:hover{opacity:.9;transform:scale(1.35)}
 
   @media (max-width:640px){
-    .hero{padding:32px 24px}
-    .hero h1{font-size:26px}
     .grid{grid-template-columns:1fr}
   }
 </style>
 </head>
 <body>
-<div class="wrap">
 
-  <div class="topbar">
-    <div class="brand"><span class="dot">◆</span>sagima</div>
-    <button class="theme-toggle" id="themeBtn" title="切换深浅色">🌙</button>
+<!-- 移动端横向目录 -->
+<div class="toc-mobile" id="tocMobile">
+  <div class="m-list">
+    <a href="#top" data-sec="top">概览</a>
+    <a href="#tools" data-sec="tools">开源工具</a>
+    <a href="#g-hardware" data-sec="g-hardware">硬件与逆向</a>
+    <a href="#g-image" data-sec="g-image">图像与视频</a>
+    <a href="#g-ai" data-sec="g-ai">AI 与 MCP</a>
+    <a href="#g-system" data-sec="g-system">系统与数据</a>
+    <a href="#papers" data-sec="papers">学术成果</a>
+    <a href="#p-journal" data-sec="p-journal">SCI 期刊</a>
+    <a href="#p-conf" data-sec="p-conf">EI 会议</a>
+    <a href="#p-cn" data-sec="p-cn">中文核心</a>
+    <a href="#links" data-sec="links"> Elsewhere</a>
   </div>
+</div>
 
-  <section class="hero">
-    <h1>Hi, I'm <span>sagima</span></h1>
-    <div class="links">
-      <a class="pill" href="https://github.com/SA-GIMA" target="_blank">GitHub <b>@SA-GIMA</b></a>
-      <a class="pill" href="https://sagima.blog.csdn.net" target="_blank">技术博客 <b>CSDN</b></a>
-      <a class="pill" href="https://www.nowcoder.com/users/908996874" target="_blank">牛客</a>
-      <a class="pill" href="https://www.xiaohongshu.com/user/profile/57a121165e87e70e0b1107a8" target="_blank">小红书</a>
-      <a class="pill" href="https://www.xiaohongshu.com/user/profile/5fb3a630000000000101fc03" target="_blank">小红书·生活号</a>
-      <a class="pill" href="https://weibo.com/u/5336500487" target="_blank">微博</a>
-    </div>
-  </section>
+<div class="shell">
 
-  <div class="sec-title"><h2>🧰 开源工具</h2></div>
-  <div class="grid">
+  <!-- 左侧目录 -->
+  <aside class="toc-col">
+    <nav class="toc" id="toc">
+      <div class="toc-head">
+        <span class="toc-title">目录</span>
+        <span class="toc-pct" id="tocPct">0%</span>
+      </div>
+      <div class="toc-bar"><i id="tocBar"></i></div>
+      <div class="toc-list">
+        <a class="lv1" href="#top" data-sec="top" data-parent=""><i class="dot"></i><span>概览</span></a>
+        <a class="lv1" href="#tools" data-sec="tools" data-parent=""><i class="dot"></i><span>开源工具</span><em>14</em></a>
+        <a class="lv2" href="#g-hardware" data-sec="g-hardware" data-parent="tools"><i class="dot"></i><span>硬件与逆向</span></a>
+        <a class="lv2" href="#g-image" data-sec="g-image" data-parent="tools"><i class="dot"></i><span>图像与视频</span></a>
+        <a class="lv2" href="#g-ai" data-sec="g-ai" data-parent="tools"><i class="dot"></i><span>AI 与 MCP</span></a>
+        <a class="lv2" href="#g-system" data-sec="g-system" data-parent="tools"><i class="dot"></i><span>系统与数据</span></a>
+        <a class="lv1" href="#papers" data-sec="papers" data-parent=""><i class="dot"></i><span>学术成果</span><em>5</em></a>
+        <a class="lv2" href="#p-journal" data-sec="p-journal" data-parent="papers"><i class="dot"></i><span>SCI 期刊</span></a>
+        <a class="lv2" href="#p-conf" data-sec="p-conf" data-parent="papers"><i class="dot"></i><span>EI 会议</span></a>
+        <a class="lv2" href="#p-cn" data-sec="p-cn" data-parent="papers"><i class="dot"></i><span>中文核心</span></a>
+        <a class="lv1" href="#links" data-sec="links" data-parent=""><i class="dot"></i><span> Elsewhere</span></a>
+      </div>
+      <div class="toc-foot">SA-GIMA · 2026</div>
+    </nav>
+  </aside>
 
-    <div class="card">
-      <div class="tag-row"><span class="tag">硬件逆向</span><span class="tag purple">macOS</span></div>
-      <h3><a href="https://github.com/SA-GIMA/work100-mac" target="_blank">work100-mac</a></h3>
-      <p>元气方糖 Work100 键盘的 macOS 中文控制台。逆向 Windows 官方驱动 HID 协议，纯 Python + 网页面板，双击即用：灯效 / 改键 / 宏 / 电量。</p>
-      <div class="meta"><span class="lang"><i></i>Python</span><span>2026.11</span></div>
-    </div>
+  <main class="content" id="top">
 
-    <div class="card">
-      <div class="tag-row"><span class="tag">硬件逆向</span><span class="tag purple">可视化</span></div>
-      <h3><a href="https://github.com/SA-GIMA/trackpad-inspector" target="_blank">trackpad-inspector</a></h3>
-      <p>macOS 触控板原始多点触控数据采集与实时可视化：逐帧读取每根手指的坐标、速度、接触状态，浏览器仪表盘实时呈现，零依赖、无需辅助功能权限。</p>
-      <div class="meta"><span class="lang"><i></i>HTML</span><span>2026.11</span></div>
-    </div>
-
-    <div class="card">
-      <div class="tag-row"><span class="tag">汉化</span><span class="tag purple">图像编辑</span></div>
-      <h3><a href="https://github.com/SA-GIMA/Compositor_CN" target="_blank">Compositor_CN</a></h3>
-      <p>开源图像编辑器 Compositor 的中文深度汉化个人版，围绕 Photoshop 式合成与后期流程，界面深度汉化并与上游版本保持同步。</p>
-      <div class="meta"><span class="lang p"><i></i>Swift</span><span>★ 6</span></div>
-    </div>
-
-    <div class="card">
-      <div class="tag-row"><span class="tag">图像处理</span><span class="tag purple">浏览器本地</span></div>
-      <h3><a href="https://github.com/SA-GIMA/time-slice-photo-composer" target="_blank">time-slice-photo-composer</a></h3>
-      <p>浏览器端延时摄影「时间切片」合成工具：扇形 / 线性 / 极坐标径向三种拼接模式，单文件 HTML，图片处理全程本地完成不上传。</p>
-      <div class="meta"><span class="lang"><i></i>HTML</span><span>★ 1</span></div>
+    <div class="topbar">
+      <div class="brand"><span class="dot">◆</span>sagima</div>
+      <button class="theme-toggle" id="themeBtn" title="切换深浅色">🌙</button>
     </div>
 
-    <div class="card">
-      <div class="tag-row"><span class="tag">图像处理</span><span class="tag purple">Electron</span></div>
-      <h3><a href="https://github.com/SA-GIMA/ImageCompressor" target="_blank">ImageCompressor</a></h3>
-      <p>基于 Electron 的本地图片压缩工具，支持批量压缩、格式转换和多种压缩参数设置。</p>
-      <div class="meta"><span class="lang"><i></i>JavaScript</span><span>2026.03</span></div>
+    <section class="hero">
+      <div class="hero-left">
+        <h1>Hi, I'm <span>sagima</span></h1>
+        <div class="links">
+          <a class="pill" href="https://github.com/SA-GIMA" target="_blank">GitHub <b>@SA-GIMA</b></a>
+          <a class="pill" href="https://sagima.blog.csdn.net" target="_blank">技术博客 <b>CSDN</b></a>
+        </div>
+      </div>
+      <div class="avatar-wrap"><img class="avatar" src="assets/avatar.png" alt="sagima"></div>
+    </section>
+
+    <!-- ============ 开源工具 ============ -->
+    <div class="sec-head" id="tools">
+      <span class="s-ico">🧰</span>
+      <h2>开源工具</h2>
+      <span class="s-count">14 个项目</span>
+      <span class="s-line"></span>
     </div>
 
-    <div class="card">
-      <div class="tag-row"><span class="tag">视频工具</span><span class="tag purple">三端迭代</span></div>
-      <h3><a href="https://github.com/SA-GIMA/video2gif-js" target="_blank">video2gif（mac / win / js）</a></h3>
-      <p>本地运行的视频转 GIF 工具，浏览器操作，支持参数调节与批量转换。js 版为 Python 版的 Node.js 重写，
-         <a href="https://github.com/SA-GIMA/video2gif-mac" target="_blank" style="color:var(--accent)">mac</a> /
-         <a href="https://github.com/SA-GIMA/video2gif-win" target="_blank" style="color:var(--accent)">win</a> /
-         <a href="https://github.com/SA-GIMA/video2gif-js" target="_blank" style="color:var(--accent)">js</a> 三版并存。</p>
-      <div class="meta"><span class="lang"><i></i>HTML/JS</span><span>2026.03</span></div>
+    <div class="filters" id="filters">
+      <button class="chip active" data-filter="all">全部 <em>14</em></button>
+      <button class="chip" data-filter="hardware">硬件与逆向 <em>3</em></button>
+      <button class="chip" data-filter="image">图像与视频 <em>5</em></button>
+      <button class="chip" data-filter="ai">AI 与 MCP <em>3</em></button>
+      <button class="chip" data-filter="system">系统与数据 <em>3</em></button>
     </div>
 
-    <div class="card">
-      <div class="tag-row"><span class="tag">桌面封装</span><span class="tag purple">解析</span></div>
-      <h3><a href="https://github.com/SA-GIMA/doubao-no-watermarking" target="_blank">doubao-no-watermarking</a></h3>
-      <p>豆包分享链接解析桌面封装：提取图片 / 视频无水印资源，支持打包为 macOS .app 与 Windows .exe，也可作为 API 服务接入工具链。</p>
-      <div class="meta"><span class="lang"><i></i>HTML/Python</span><span>2026.04</span></div>
+    <div class="tool-group" id="g-hardware" data-group="hardware">
+      <div class="ghead"><span class="g-no">01</span><h3>硬件与逆向</h3><span class="g-count">3 项</span><span class="g-line"></span></div>
+      <div class="grid">
+
+        <div class="card">
+          <div class="tag-row"><span class="tag">桌面面板</span><span class="tag purple">HID 协议</span></div>
+          <h3><a href="https://github.com/SA-GIMA/work100-mac" target="_blank">work100-mac</a></h3>
+          <p>元气方糖 Work100 键盘的 macOS 中文控制台。逆向 Windows 官方驱动 HID 协议，纯 Python + 网页面板，双击即用：灯效 / 改键 / 宏 / 电量。</p>
+          <div class="meta"><span class="lang"><i></i>Python</span><span class="when">2026.11</span></div>
+        </div>
+
+        <div class="card">
+          <div class="tag-row"><span class="tag">浏览器仪表盘</span><span class="tag purple">零依赖</span></div>
+          <h3><a href="https://github.com/SA-GIMA/trackpad-inspector" target="_blank">trackpad-inspector</a></h3>
+          <p>macOS 触控板原始多点触控数据采集与实时可视化：逐帧读取每根手指的坐标、速度、接触状态，浏览器仪表盘实时呈现，无需辅助功能权限。</p>
+          <div class="meta"><span class="lang"><i></i>HTML</span><span class="when">2026.11</span></div>
+        </div>
+
+        <div class="card">
+          <div class="tag-row"><span class="tag">串口读取</span><span class="tag purple">便携屏</span></div>
+          <h3><a href="https://github.com/SA-GIMA/TNT-Go-Battery-Monitor" target="_blank">TNT-Go-Battery-Monitor</a></h3>
+          <p>基于 Python 通过串口读取 TNT Go 有线版便携屏幕的电池电量信息。</p>
+          <div class="meta"><span class="lang"><i></i>Python</span><span class="when">2026.04</span></div>
+        </div>
+
+      </div>
     </div>
 
-    <div class="card">
-      <div class="tag-row"><span class="tag">MCP</span><span class="tag purple">AI 图像</span></div>
-      <h3><a href="https://github.com/SA-GIMA/jimeng-mcp-server" target="_blank">jimeng-mcp-server</a></h3>
-      <p>在 Cursor 中调用即梦 4.0 AI 图像生成 API 的 MCP 服务器。</p>
-      <div class="meta"><span class="lang"><i></i>JavaScript</span><span>2026.02</span></div>
+    <div class="tool-group" id="g-image" data-group="image">
+      <div class="ghead"><span class="g-no">02</span><h3>图像与视频</h3><span class="g-count">5 项</span><span class="g-line"></span></div>
+      <div class="grid">
+
+        <div class="card">
+          <div class="tag-row"><span class="tag">深度汉化</span><span class="tag purple">macOS</span><span class="tag gold">★ 6</span></div>
+          <h3><a href="https://github.com/SA-GIMA/Compositor_CN" target="_blank">Compositor_CN</a></h3>
+          <p>开源图像编辑器 Compositor 的中文深度汉化个人版，围绕 Photoshop 式合成与后期流程，界面深度汉化并与上游版本保持同步。</p>
+          <div class="meta"><span class="lang p"><i></i>Swift</span><span class="when">含 Releases</span></div>
+        </div>
+
+        <div class="card">
+          <div class="tag-row"><span class="tag">单文件 HTML</span><span class="tag purple">本地处理</span><span class="tag gold">★ 1</span></div>
+          <h3><a href="https://github.com/SA-GIMA/time-slice-photo-composer" target="_blank">time-slice-photo-composer</a></h3>
+          <p>浏览器端延时摄影「时间切片」合成工具：扇形 / 线性 / 极坐标径向三种拼接模式，图片处理全程本地完成不上传。</p>
+          <div class="meta"><span class="lang"><i></i>HTML</span><span class="when">2026.06</span></div>
+        </div>
+
+        <div class="card">
+          <div class="tag-row"><span class="tag">Electron</span><span class="tag purple">批量压缩</span></div>
+          <h3><a href="https://github.com/SA-GIMA/ImageCompressor" target="_blank">ImageCompressor</a></h3>
+          <p>基于 Electron 的本地图片压缩工具，支持批量压缩、格式转换和多种压缩参数设置。</p>
+          <div class="meta"><span class="lang"><i></i>JavaScript</span><span class="when">2026.03</span></div>
+        </div>
+
+        <div class="card">
+          <div class="tag-row"><span class="tag">三端迭代</span><span class="tag purple">批量转换</span></div>
+          <h3><a href="https://github.com/SA-GIMA/video2gif-js" target="_blank">video2gif</a></h3>
+          <p>本地运行的视频转 GIF 工具，浏览器操作，支持参数调节与批量转换。三版并存：
+            <a href="https://github.com/SA-GIMA/video2gif-mac" target="_blank">mac</a> /
+            <a href="https://github.com/SA-GIMA/video2gif-win" target="_blank">win</a> /
+            <a href="https://github.com/SA-GIMA/video2gif-js" target="_blank">js</a>（Node.js 重写）。</p>
+          <div class="meta"><span class="lang"><i></i>HTML / JS</span><span class="when">2026.03</span></div>
+        </div>
+
+        <div class="card">
+          <div class="tag-row"><span class="tag">桌面封装</span><span class="tag purple">API 服务</span></div>
+          <h3><a href="https://github.com/SA-GIMA/doubao-no-watermarking" target="_blank">doubao-no-watermarking</a></h3>
+          <p>豆包分享链接解析桌面封装：提取图片 / 视频无水印资源，支持打包为 macOS .app 与 Windows .exe，也可作为 API 服务接入工具链。</p>
+          <div class="meta"><span class="lang"><i></i>HTML / Python</span><span class="when">2026.04</span></div>
+        </div>
+
+      </div>
     </div>
 
-    <div class="card">
-      <div class="tag-row"><span class="tag">MCP</span><span class="tag purple">AI 视频</span></div>
-      <h3><a href="https://github.com/SA-GIMA/jimeng-video-mcp-server" target="_blank">jimeng-video-mcp-server</a></h3>
-      <p>调用即梦 AI 视频 3.0 720P 生成 API：输入首帧画面和提示词，生成视频。</p>
-      <div class="meta"><span class="lang p"><i></i>JavaScript</span><span>2026.02</span></div>
+    <div class="tool-group" id="g-ai" data-group="ai">
+      <div class="ghead"><span class="g-no">03</span><h3>AI 与 MCP</h3><span class="g-count">3 项</span><span class="g-line"></span></div>
+      <div class="grid">
+
+        <div class="card">
+          <div class="tag-row"><span class="tag">MCP 服务</span><span class="tag purple">图像生成</span></div>
+          <h3><a href="https://github.com/SA-GIMA/jimeng-mcp-server" target="_blank">jimeng-mcp-server</a></h3>
+          <p>在 Cursor 中调用即梦 4.0 AI 图像生成 API 的 MCP 服务器。</p>
+          <div class="meta"><span class="lang"><i></i>JavaScript</span><span class="when">2026.02</span></div>
+        </div>
+
+        <div class="card">
+          <div class="tag-row"><span class="tag">MCP 服务</span><span class="tag purple">视频生成</span></div>
+          <h3><a href="https://github.com/SA-GIMA/jimeng-video-mcp-server" target="_blank">jimeng-video-mcp-server</a></h3>
+          <p>调用即梦 AI 视频 3.0 720P 生成 API：输入首帧画面和提示词，生成视频。</p>
+          <div class="meta"><span class="lang p"><i></i>JavaScript</span><span class="when">2026.02</span></div>
+        </div>
+
+        <div class="card">
+          <div class="tag-row"><span class="tag">Skill</span><span class="tag purple">算法学习</span></div>
+          <h3><a href="https://github.com/SA-GIMA/leetcode-master" target="_blank">leetcode-master</a></h3>
+          <p>自定义 Skill：LeetCode 热题 100 考点速查，交互式定制原创 LeetCode 风格算法题。</p>
+          <div class="meta"><span class="lang"><i></i>Markdown</span><span class="when">2026.03</span></div>
+        </div>
+
+      </div>
     </div>
 
-    <div class="card">
-      <div class="tag-row"><span class="tag">系统工具</span><span class="tag purple">硬件</span></div>
-      <h3><a href="https://github.com/SA-GIMA/TNT-Go-Battery-Monitor" target="_blank">TNT-Go-Battery-Monitor</a></h3>
-      <p>基于 Python 通过串口读取 TNT Go 有线版便携屏幕的电池电量信息。</p>
-      <div class="meta"><span class="lang"><i></i>Python</span><span>2026.04</span></div>
+    <div class="tool-group" id="g-system" data-group="system">
+      <div class="ghead"><span class="g-no">04</span><h3>系统与数据</h3><span class="g-count">3 项</span><span class="g-line"></span></div>
+      <div class="grid">
+
+        <div class="card">
+          <div class="tag-row"><span class="tag">内网巡检</span><span class="tag purple">安全</span></div>
+          <h3><a href="https://github.com/SA-GIMA/openclaw-scanner-sagima" target="_blank">openclaw-scanner</a></h3>
+          <p>扫描公司局域网，检测员工设备上是否有暴露的 OpenClaw 实例，防止安全风险。</p>
+          <div class="meta"><span class="lang"><i></i>HTML</span><span class="when">2026.03</span></div>
+        </div>
+
+        <div class="card">
+          <div class="tag-row"><span class="tag">自动化报告</span><span class="tag purple">v3.0</span></div>
+          <h3><a href="https://github.com/SA-GIMA/competitive-report-studio" target="_blank">competitive-report-studio</a></h3>
+          <p>面向中文互联网场景的自动竞品分析报告系统骨架。</p>
+          <div class="meta"><span class="lang p"><i></i>TypeScript</span><span class="when">2026.05</span></div>
+        </div>
+
+        <div class="card">
+          <div class="tag-row"><span class="tag">numpy 实现</span><span class="tag purple">fork</span></div>
+          <h3><a href="https://github.com/SA-GIMA/MachineLearning_Zhouzhihua_ProblemSets" target="_blank">西瓜书习题解答</a></h3>
+          <p>周志华《机器学习》课后习题个人解答，各算法均以 numpy 和 pandas 实现了一遍。</p>
+          <div class="meta"><span class="lang p"><i></i>Python</span><span class="when">2020 · 起点之作</span></div>
+        </div>
+
+      </div>
     </div>
 
-    <div class="card">
-      <div class="tag-row"><span class="tag">安全</span><span class="tag purple">内网巡检</span></div>
-      <h3><a href="https://github.com/SA-GIMA/openclaw-scanner-sagima" target="_blank">openclaw-scanner</a></h3>
-      <p>扫描公司局域网，检测员工设备上是否有暴露的 OpenClaw 实例，防止安全风险。</p>
-      <div class="meta"><span class="lang"><i></i>HTML</span><span>2026.03</span></div>
+    <!-- ============ 学术成果 ============ -->
+    <div class="sec-head" id="papers">
+      <span class="s-ico">📄</span>
+      <h2>学术成果</h2>
+      <span class="s-count">5 篇论文</span>
+      <span class="s-line"></span>
     </div>
 
-    <div class="card">
-      <div class="tag-row"><span class="tag">数据系统</span><span class="tag purple">自动化</span></div>
-      <h3><a href="https://github.com/SA-GIMA/competitive-report-studio" target="_blank">competitive-report-studio</a></h3>
-      <p>面向中文互联网场景的自动竞品分析报告系统骨架。</p>
-      <div class="meta"><span class="lang p"><i></i>TypeScript</span><span>v3.0 · 2026.05</span></div>
+    <div class="pgroup" id="p-journal">
+      <div class="ghead"><span class="g-no">01</span><h3>SCI 期刊</h3><span class="g-count">2 篇</span><span class="g-line"></span></div>
+      <div class="papers">
+
+        <div class="paper">
+          <div class="p-year">2025<small>JOURNAL</small></div>
+          <div class="p-body">
+            <span class="ptag">IET Cyber-Systems and Robotics</span>
+            <h3><a href="https://doi.org/10.1049/csy2.70034" target="_blank">Adaptive Obstacle Avoidance Using Vision-Based Dynamic Prediction and Strategic Motion Planning</a></h3>
+            <div class="venue">IET Cyber-Systems and Robotics, 2025, 7(1): e70034</div>
+            <div class="p-links"><a href="https://doi.org/10.1049/csy2.70034" target="_blank">DOI 10.1049/csy2.70034 ↗</a></div>
+          </div>
+        </div>
+
+        <div class="paper">
+          <div class="p-year">2025<small>JOURNAL</small></div>
+          <div class="p-body">
+            <span class="ptag">IET Cyber-Systems and Robotics</span>
+            <h3><a href="https://doi.org/10.1049/csy2.70013" target="_blank">Multiagent task allocation for dynamic intelligent space: auction and preemption with ontology knowledge graph</a></h3>
+            <div class="venue">IET Cyber-Systems and Robotics, 2025, 7(1): e70013</div>
+            <div class="p-links"><a href="https://doi.org/10.1049/csy2.70013" target="_blank">DOI 10.1049/csy2.70013 ↗</a></div>
+          </div>
+        </div>
+
+      </div>
     </div>
 
-    <div class="card">
-      <div class="tag-row"><span class="tag">Skill</span><span class="tag purple">算法学习</span></div>
-      <h3><a href="https://github.com/SA-GIMA/leetcode-master" target="_blank">leetcode-master</a></h3>
-      <p>自定义 Skill：LeetCode 热题 100 考点速查，交互式定制原创 LeetCode 风格算法题。</p>
-      <div class="meta"><span class="lang"><i></i>Markdown</span><span>2026.03</span></div>
+    <div class="pgroup" id="p-conf">
+      <div class="ghead"><span class="g-no">02</span><h3>EI 会议</h3><span class="g-count">2 篇</span><span class="g-line"></span></div>
+      <div class="papers">
+
+        <div class="paper">
+          <div class="p-year">2024<small>CONFERENCE</small></div>
+          <div class="p-body">
+            <span class="ptag">IEEE EEI 2024</span>
+            <h3><a href="https://ieeexplore.ieee.org/document/10696266" target="_blank">CoBiTex-FTM: Multi-Head Attention and Full-Token Masking for Chinese Aircraft Maintenance Manuals NER</a></h3>
+            <div class="venue">2024 6th International Conference on Electronic Engineering and Informatics (EEI), IEEE, 2024: 300-306</div>
+            <div class="p-links"><a href="https://ieeexplore.ieee.org/document/10696266" target="_blank">IEEE Xplore ↗</a></div>
+          </div>
+        </div>
+
+        <div class="paper">
+          <div class="p-year">2025<small>CONFERENCE</small></div>
+          <div class="p-body">
+            <span class="ptag">IEEE CSIS-IAC 2025</span>
+            <h3><a href="https://ieeexplore.ieee.org/document/11160940" target="_blank">Point Cloud Registration Optimization Algorithm Based on Two-Level RANSAC and Improved GICP</a></h3>
+            <div class="venue">2025 IEEE International Annual Conference on Complex Systems and Intelligent Science (CSIS-IAC), IEEE, 2025: 233-238</div>
+            <div class="p-links"><a href="https://ieeexplore.ieee.org/document/11160940" target="_blank">IEEE Xplore ↗</a></div>
+          </div>
+        </div>
+
+      </div>
     </div>
 
-    <div class="card">
-      <div class="tag-row"><span class="tag">学习存档</span><span class="tag purple">numpy 实现</span></div>
-      <h3><a href="https://github.com/SA-GIMA/MachineLearning_Zhouzhihua_ProblemSets" target="_blank">西瓜书习题解答</a></h3>
-      <p>周志华《机器学习》课后习题个人解答（fork），各算法均以 numpy 和 pandas 实现了一遍。</p>
-      <div class="meta"><span class="lang p"><i></i>Python</span><span>2020 · 起点之作</span></div>
+    <div class="pgroup" id="p-cn">
+      <div class="ghead"><span class="g-no">03</span><h3>中文核心期刊</h3><span class="g-count">1 篇</span><span class="g-line"></span></div>
+      <div class="papers">
+
+        <div class="paper">
+          <div class="p-year">2026<small>JOURNAL</small></div>
+          <div class="p-body">
+            <span class="ptag">航空制造技术</span>
+            <h3><a href="https://manu37.magtech.com.cn/hkzzjs/CN/Y2026/V69/I7/108" target="_blank">基于多头注意力和整词约束的飞机维修知识图谱构建技术研究</a></h3>
+            <div class="venue">航空制造技术, 2026, 69(7): 108-121</div>
+            <div class="p-links"><a href="https://manu37.magtech.com.cn/hkzzjs/CN/Y2026/V69/I7/108" target="_blank">期刊官网 ↗</a></div>
+          </div>
+        </div>
+
+      </div>
     </div>
 
-  </div>
-
-  <div class="sec-title"><h2>📄 学术成果</h2></div>
-  <div class="papers">
-
-    <div class="paper">
-      <span class="ptag">SCI 期刊 · IET Cyber-Systems and Robotics</span>
-      <h3><a href="https://doi.org/10.1049/csy2.70034" target="_blank">Adaptive Obstacle Avoidance Using Vision-Based Dynamic Prediction and Strategic Motion Planning</a></h3>
-      <div class="venue">2025, 7(1): e70034</div>
+    <!-- ============ Elsewhere ============ -->
+    <div class="sec-head" id="links">
+      <span class="s-ico">🧭</span>
+      <h2>Elsewhere</h2>
+      <span class="s-line"></span>
     </div>
 
-    <div class="paper">
-      <span class="ptag">SCI 期刊 · IET Cyber-Systems and Robotics</span>
-      <h3><a href="https://doi.org/10.1049/csy2.70013" target="_blank">Multiagent task allocation for dynamic intelligent space: auction and preemption with ontology knowledge graph</a></h3>
-      <div class="venue">2025, 7(1): e70013</div>
+    <div class="elsewhere">
+      <a class="ew" href="https://github.com/SA-GIMA" target="_blank">
+        <span class="ew-name">GitHub <i>↗</i></span>
+      </a>
+      <a class="ew" href="https://sagima.blog.csdn.net" target="_blank">
+        <span class="ew-name">CSDN <i>↗</i></span>
+      </a>
+      <a class="ew" href="https://www.nowcoder.com/users/908996874" target="_blank">
+        <span class="ew-name">牛客 <i>↗</i></span>
+      </a>
+      <a class="ew" href="https://www.xiaohongshu.com/user/profile/57a121165e87e70e0b1107a8" target="_blank">
+        <span class="ew-name">小红书 <i>↗</i></span>
+      </a>
+      <a class="ew" href="https://www.xiaohongshu.com/user/profile/5fb3a630000000000101fc03" target="_blank">
+        <span class="ew-name">小红书·生活号 <i>↗</i></span>
+      </a>
+      <a class="ew" href="https://weibo.com/u/5336500487" target="_blank">
+        <span class="ew-name">微博 <i>↗</i></span>
+      </a>
     </div>
 
-    <div class="paper">
-      <span class="ptag">EI 会议 · IEEE EEI 2024</span>
-      <h3><a href="https://ieeexplore.ieee.org/document/10696266" target="_blank">CoBiTex-FTM: Multi-Head Attention and Full-Token Masking for Chinese Aircraft Maintenance Manuals NER</a></h3>
-      <div class="venue">2024 6th International Conference on Electronic Engineering and Informatics (EEI), IEEE, 2024: 300-306</div>
-    </div>
+    <footer>
+      © 2026 sagima · Built with ♥ and GitHub Pages<br>
+      <a class="secret" href="letters.html" title="">♥</a>
+    </footer>
 
-    <div class="paper">
-      <span class="ptag">EI 会议 · IEEE CSIS-IAC 2025</span>
-      <h3><a href="https://ieeexplore.ieee.org/document/11160940" target="_blank">Point Cloud Registration Optimization Algorithm Based on Two-Level RANSAC and Improved GICP</a></h3>
-      <div class="venue">2025 IEEE International Annual Conference on Complex Systems and Intelligent Science (CSIS-IAC), IEEE, 2025: 233-238</div>
-    </div>
-
-    <div class="paper">
-      <span class="ptag">中文核心期刊 · 航空制造技术</span>
-      <h3><a href="https://manu37.magtech.com.cn/hkzzjs/CN/Y2026/V69/I7/108" target="_blank">基于多头注意力和整词约束的飞机维修知识图谱构建技术研究</a></h3>
-      <div class="venue">航空制造技术, 2026, 69(7): 108-121</div>
-    </div>
-
-  </div>
-
-  <footer>
-    © 2026 sagima · Built with ♥ and GitHub Pages<br>
-    <a class="secret" href="letters.html" title="">♥</a>
-  </footer>
-
+  </main>
 </div>
 
 <script>
+  /* ===== 主题 ===== */
   const btn = document.getElementById('themeBtn');
   const root = document.documentElement;
   const saved = localStorage.getItem('theme');
@@ -334,6 +680,67 @@
     localStorage.setItem('theme', next);
     btn.textContent = next === 'dark' ? '☀️' : '🌙';
   });
+
+  /* ===== 分类筛选 ===== */
+  const chips = document.querySelectorAll('#filters .chip');
+  const groups = document.querySelectorAll('.tool-group');
+  chips.forEach(c => c.addEventListener('click', () => {
+    const f = c.dataset.filter;
+    chips.forEach(x => x.classList.toggle('active', x === c));
+    groups.forEach(g => {
+      const show = f === 'all' || g.dataset.group === f;
+      g.hidden = !show;
+      // 目录中对应条目同步置灰
+      document.querySelectorAll(`[data-sec="${g.id}"]`).forEach(a => a.classList.toggle('muted', !show));
+    });
+    // 筛选后重新计算目录高亮
+    refreshToc();
+  }));
+
+  /* ===== 目录高亮 + 阅读进度 ===== */
+  const tocLinks = document.querySelectorAll('.toc-list a');
+  const mobLinks = document.querySelectorAll('#tocMobile a');
+  const ids = ['top','tools','g-hardware','g-image','g-ai','g-system','papers','p-journal','p-conf','p-cn','links'];
+  const secs = ids.map(id => document.getElementById(id)).filter(Boolean);
+  const tocBar = document.getElementById('tocBar');
+  const tocPct = document.getElementById('tocPct');
+
+  function setActive(id){
+    const link = [...tocLinks].find(a => a.dataset.sec === id);
+    const parent = link ? link.dataset.parent : '';
+    tocLinks.forEach(a => {
+      a.classList.toggle('active', a.dataset.sec === id);
+      a.classList.toggle('parent', !!parent && a.dataset.sec === parent);
+    });
+    mobLinks.forEach(a => a.classList.toggle('active', a.dataset.sec === id));
+    const m = [...mobLinks].find(a => a.dataset.sec === id);
+    if(m) m.scrollIntoView({behavior:'smooth', inline:'center', block:'nearest'});
+  }
+
+  let ticking = false;
+  function refreshToc(){
+    const probe = Math.min(window.innerHeight * 0.34, 260);
+    let current = secs[0];
+    for(const s of secs){
+      if(s.offsetParent === null) continue;           // 被筛掉的分组跳过
+      const r = s.getBoundingClientRect();
+      if(r.top <= probe) current = s;
+    }
+    if(current) setActive(current.id);
+
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = max > 0 ? Math.min(100, Math.max(0, Math.round(window.scrollY / max * 100))) : 0;
+    tocBar.style.width = pct + '%';
+    tocPct.textContent = pct + '%';
+  }
+  window.addEventListener('scroll', () => {
+    if(!ticking){
+      ticking = true;
+      requestAnimationFrame(() => { refreshToc(); ticking = false; });
+    }
+  }, {passive:true});
+  window.addEventListener('resize', refreshToc);
+  refreshToc();
 </script>
 </body>
 </html>
