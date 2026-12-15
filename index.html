@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>sagima · 工具与作品</title>
-<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="assets/fonts/fonts.css?v=3.2">
 <style>
   :root{
     --accent: #6ea8dc;          /* 柔和浅蓝 */
@@ -427,13 +427,19 @@
   </main>
 </div>
 
-<script src="assets/markdown.js"></script>
+<script src="assets/markdown.js?v=3.2"></script>
 <script>
 (function(){
   'use strict';
 
   var $ = function(id){ return document.getElementById(id); };
   var esc = MD.escapeHtml;
+
+  /* ===== 数据地址的版本参数 =====
+     fetch 时拼成 data/xxx.json?v=<页面版本>&t=<时间戳>：v 是页面版本（与 letters.html 及 git tag 同步改），
+     t 是每次打开页面的时间戳，避开浏览器/中转缓存，改完数据文件刷新即可看到新内容。 */
+  var PAGE_VER = '3.2';
+  var CACHE_Q = '?v=' + PAGE_VER + '&t=' + Date.now();
 
   /* ===== 主题切换（与数据无关，先执行） ===== */
   var btn = $('themeBtn');
@@ -476,7 +482,7 @@
 
   /* ===== 读取 + 解析一个 JSON 文件 ===== */
   function loadJSON(path){
-    return fetch(path, { cache: 'no-store' }).then(function(res){
+    return fetch(path + CACHE_Q, { cache: 'no-store' }).then(function(res){
       if (!res.ok) { errors.push('<b>' + esc(path) + '</b> 读取失败（HTTP ' + res.status + '），请确认文件存在'); return null; }
       return res.text().then(function(text){
         try { return JSON.parse(text); }
