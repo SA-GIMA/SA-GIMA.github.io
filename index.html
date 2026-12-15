@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>sagima · 工具与作品</title>
+<link rel="stylesheet" href="assets/fonts/fonts.css">
 <style>
   :root{
     --accent: #6ea8dc;          /* 柔和浅蓝 */
@@ -50,7 +51,8 @@
   *{margin:0;padding:0;box-sizing:border-box}
   html{scroll-behavior:smooth}
   body{
-    font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+    font-family: 'Inter', -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
     color:var(--text);
     background:
       radial-gradient(1100px 620px at 12% -8%, var(--page-bg-a) 0%, transparent 60%),
@@ -79,7 +81,7 @@
   }
   .toc-head{display:flex;align-items:center;justify-content:space-between;padding:0 6px 12px}
   .toc-title{font-size:11px;font-weight:700;letter-spacing:2.5px;color:var(--text-faint)}
-  .toc-pct{font-size:11px;font-weight:600;color:var(--accent);font-variant-numeric:tabular-nums}
+  .toc-pct{font-size:10.5px;font-weight:500;color:var(--accent);font-family:'JetBrains Mono',ui-monospace,monospace;letter-spacing:-.02em}
   .toc-bar{height:3px;border-radius:99px;background:var(--rail);overflow:hidden;margin:0 6px 14px}
   .toc-bar i{display:block;height:100%;width:0;border-radius:99px;
     background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width .15s linear}
@@ -97,7 +99,7 @@
     transition:all .28s cubic-bezier(.2,.8,.3,1);
   }
   .toc-list a span{flex:1;overflow:hidden;text-overflow:ellipsis}
-  .toc-list a em{font-style:normal;font-size:11px;color:var(--text-faint);font-variant-numeric:tabular-nums}
+  .toc-list a em{font-style:normal;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:10.5px;color:var(--text-faint);letter-spacing:-.02em}
   .toc-list a.lv2{padding-left:26px;font-size:12.5px;color:var(--text-faint)}
   .toc-list a.lv2 .dot{width:7px;height:7px;margin-left:2px;border-width:1.5px}
   .toc-list a:hover{background:var(--accent-soft);color:var(--text)}
@@ -140,6 +142,10 @@
   /* ===== 顶栏 ===== */
   .topbar{display:flex;justify-content:space-between;align-items:center;padding:26px 0 8px}
   .brand{display:flex;align-items:center;gap:12px;font-weight:600;font-size:17px;letter-spacing:.5px}
+  .brand #brandName{
+    font-family:'Instrument Serif',Georgia,'Songti SC',serif;font-style:italic;font-weight:400;
+    font-size:23px;letter-spacing:.01em;line-height:1;padding-right:.06em;
+  }
   .brand .dot{width:34px;height:34px;border-radius:12px;display:grid;place-items:center;font-size:15px;
     background:linear-gradient(135deg,var(--accent-soft),var(--accent2-soft));
     border:1px solid var(--glass-border);backdrop-filter:blur(14px)}
@@ -165,8 +171,10 @@
   .hero::after{content:"";position:absolute;bottom:-80px;left:-40px;width:220px;height:220px;border-radius:50%;
     background:radial-gradient(circle,var(--accent-soft),transparent 70%);pointer-events:none}
   .hero-left{flex:1;position:relative;z-index:1}
-  .hero h1{font-size:34px;font-weight:700;letter-spacing:1px}
+  .hero h1{font-size:32px;font-weight:500;letter-spacing:-.005em;line-height:1.25}
   .hero h1 span{
+    font-family:'Instrument Serif',Georgia,'Songti SC',serif;font-style:italic;font-weight:400;
+    font-size:1.34em;letter-spacing:.005em;padding-right:.06em;line-height:1.1;
     background:linear-gradient(120deg,var(--accent),var(--accent-2));
     -webkit-background-clip:text;background-clip:text;color:transparent;
   }
@@ -216,7 +224,9 @@
     background:linear-gradient(135deg,var(--accent-soft),var(--accent2-soft));
     border:1px solid var(--glass-border);flex-shrink:0;
   }
-  .sec-head h2{font-size:22px;font-weight:700;letter-spacing:.5px}
+  .sec-head h2{font-family:'Noto Serif SC H','Source Han Serif SC','Songti SC','STSong','SimSun',serif;
+    font-size:24px;font-weight:700;letter-spacing:.14em;line-height:1.3}
+  .sec-head .s-ico svg{width:21px;height:21px;display:block;color:var(--accent)}
   .sec-head .s-count{
     font-size:11.5px;padding:4px 11px;border-radius:999px;font-weight:600;
     background:var(--accent-soft);color:var(--accent);letter-spacing:.4px;
@@ -250,8 +260,9 @@
     background:linear-gradient(120deg,var(--accent),var(--accent-2));
     -webkit-background-clip:text;background-clip:text;color:transparent;
   }
-  .ghead h3{font-size:15px;font-weight:700;letter-spacing:.6px}
-  .ghead .g-count{font-size:11.5px;color:var(--text-faint);font-variant-numeric:tabular-nums}
+  .ghead h3{font-family:'Noto Serif SC H','Source Han Serif SC','Songti SC','STSong','SimSun',serif;
+    font-size:15.5px;font-weight:700;letter-spacing:.12em}
+  .ghead .g-count{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:10.5px;letter-spacing:-.02em;color:var(--text-faint)}
   .ghead .g-line{flex:1;height:1px;background:linear-gradient(90deg,var(--glass-border),transparent)}
 
   .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
@@ -286,7 +297,7 @@
   .card .meta .lang{display:inline-flex;align-items:center;gap:6px}
   .card .meta .lang i{width:8px;height:8px;border-radius:50%;background:var(--accent);display:inline-block}
   .card .meta .lang.p i{background:var(--accent-2)}
-  .card .meta .when{color:var(--text-faint);font-variant-numeric:tabular-nums}
+  .card .meta .when{color:var(--text-faint);font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;letter-spacing:-.02em}
 
   /* ===== 论文 ===== */
   .pgroup{margin-top:34px}
@@ -300,17 +311,19 @@
   }
   .paper:hover{transform:translateY(-4px);box-shadow:var(--shadow-2);border-color:var(--accent)}
   .paper .p-year{
-    flex-shrink:0;width:62px;text-align:center;padding-top:2px;
-    font-size:20px;font-weight:700;letter-spacing:.5px;font-variant-numeric:tabular-nums;
+    flex-shrink:0;width:64px;text-align:center;padding-top:2px;
+    font-family:'Instrument Serif',Georgia,'Songti SC',serif;font-style:italic;font-weight:400;
+    font-size:25px;letter-spacing:.01em;line-height:1.15;
     background:linear-gradient(120deg,var(--accent),var(--accent-2));
     -webkit-background-clip:text;background-clip:text;color:transparent;
   }
-  .paper .p-year small{display:block;margin-top:4px;font-size:10.5px;font-weight:600;letter-spacing:1px;
+  .paper .p-year small{display:block;margin-top:4px;font-family:'Inter',sans-serif;font-style:normal;font-size:9.5px;font-weight:600;letter-spacing:1.2px;
     color:var(--text-faint);-webkit-text-fill-color:var(--text-faint)}
   .paper .p-body{flex:1;min-width:0}
   .paper .ptag{display:inline-block;font-size:11.5px;padding:3px 10px;border-radius:8px;margin-bottom:9px;
     background:var(--accent2-soft);color:var(--accent-2);font-weight:600;letter-spacing:.3px}
-  .paper h3{font-size:15px;font-weight:650;line-height:1.6}
+  .paper h3{font-family:'Noto Serif SC H','Source Han Serif SC','Songti SC','STSong','SimSun',serif;
+    font-size:15.5px;font-weight:700;line-height:1.65;letter-spacing:.02em}
   .paper h3 a{color:var(--text);text-decoration:none;border-bottom:1px dashed transparent}
   .paper h3 a:hover{color:var(--accent);border-bottom-color:var(--accent)}
   .paper .venue{margin-top:7px;font-size:12.5px;color:var(--text-sub);line-height:1.6}
@@ -364,12 +377,12 @@
   .data-msg b{font-weight:700}
   .data-msg ul{margin:6px 0 0 20px}
   .data-msg li{margin-top:2px}
-  .data-msg code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;padding:1px 6px;border-radius:6px;background:rgba(0,0,0,.06)}
+  .data-msg code{font-family:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;font-size:12px;padding:1px 6px;border-radius:6px;background:rgba(0,0,0,.06)}
   html[data-theme="dark"] .data-msg code{background:rgba(255,255,255,.10)}
 
   /* 描述里的 Markdown 行内元素 */
   .card p strong{color:var(--text);font-weight:650}
-  .card p code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;padding:1px 5px;border-radius:6px;background:var(--accent-soft);color:var(--accent)}
+  .card p code{font-family:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;font-size:12px;padding:1px 5px;border-radius:6px;background:var(--accent-soft);color:var(--accent)}
 </style>
 </head>
 <body>
@@ -440,12 +453,23 @@
     title: 'sagima · 工具与作品', brand: 'sagima', overview: '概览',
     hero: { greeting: "Hi, I'm", name: 'sagima', links: [], avatar: 'assets/avatar.png', photo: 'assets/photo.png' },
     sections: {
-      tools: { icon: '🧰', title: '开源工具', countUnit: '个项目' },
-      papers: { icon: '📄', title: '学术成果', countUnit: '篇论文' },
-      links: { icon: '🧭', title: 'Elsewhere' }
+      tools: { icon: 'tools', title: '开源工具', countUnit: '个项目' },
+      papers: { icon: 'papers', title: '学术成果', countUnit: '篇论文' },
+      links: { icon: 'links', title: 'Elsewhere' }
     },
     elsewhere: [], footer: '© 2026 sagima', tocFooter: 'SA-GIMA · 2026'
   };
+
+  /* ===== 分区图标（线性 SVG；site.json 里 sections.*.icon 填名称即可） ===== */
+  var ICONS = {
+    tools: '<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>',
+    papers: '<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>',
+    links: '<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>'
+  };
+  function iconHtml(val){
+    var k = String(val == null ? '' : val).trim();
+    return ICONS[k] || esc(k);      // 不在内置图标表里：按原样显示（兼容 emoji 或单字）
+  }
 
   var errors = [];   // 致命：整个文件读不到 / 解析失败
   var warns = [];    // 轻微：个别条目缺字段、被跳过
@@ -543,7 +567,7 @@
     // 分区标题 + 筛选条
     var html =
       '<div class="sec-head" id="tools">' +
-        '<span class="s-ico">' + esc(sec.icon || '') + '</span>' +
+        '<span class="s-ico">' + iconHtml(sec.icon) + '</span>' +
         '<h2>' + esc(sec.title || '开源工具') + '</h2>' +
         (sec.countUnit ? '<span class="s-count">' + total + ' ' + esc(sec.countUnit) + '</span>' : '') +
         '<span class="s-line"></span>' +
@@ -626,7 +650,7 @@
 
     var html =
       '<div class="sec-head" id="papers">' +
-        '<span class="s-ico">' + esc(sec.icon || '') + '</span>' +
+        '<span class="s-ico">' + iconHtml(sec.icon) + '</span>' +
         '<h2>' + esc(sec.title || '学术成果') + '</h2>' +
         (sec.countUnit ? '<span class="s-count">' + total + ' ' + esc(sec.countUnit) + '</span>' : '') +
         '<span class="s-line"></span>' +
@@ -664,7 +688,7 @@
     var links = (Array.isArray(site.elsewhere) ? site.elsewhere : []).filter(function(l){ return l && l.name && l.url; });
     var html =
       '<div class="sec-head" id="links">' +
-        '<span class="s-ico">' + esc(sec.icon || '') + '</span>' +
+        '<span class="s-ico">' + iconHtml(sec.icon) + '</span>' +
         '<h2>' + esc(sec.title || 'Elsewhere') + '</h2>' +
         '<span class="s-line"></span>' +
       '</div>' +

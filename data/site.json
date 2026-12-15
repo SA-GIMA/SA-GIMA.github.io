@@ -5,7 +5,7 @@
     "• hero.greeting / hero.name 是「Hi, I'm sagima」的前后两段；hero.links 是下方胶囊按钮 [{ label 左字, value 右侧高亮字, url }]",
     "• hero.avatar / hero.photo 头像与生活照路径；换图可直接覆盖 assets 下同名文件，或改这里的路径",
     "• overview 左侧目录第一项的名称",
-    "• sections 三个分区：icon 图标｜title 标题｜countUnit 数量单位（tools/papers 有，links 不写就不显示数量）",
+    "• sections 三个分区：icon 线性图标名（tools 扳手 / papers 文稿 / links 指南针，也可填任意 emoji）｜title 标题｜countUnit 数量单位（tools/papers 有，links 不写就不显示数量）",
     "• elsewhere 页面底部 Elsewhere 卡片：[{ name 平台名, url 链接 }]",
     "• footer 版权行文字｜tocFooter 左侧目录底部小字",
     "• letters 情书页（正文在 data/letters.md，不在这里）：pageTitle 大标题｜intro 标题下那段话（\\n 可换行）｜hint 灰色小字提示｜footer 页脚两行",
@@ -34,17 +34,17 @@
   },
   "sections": {
     "tools": {
-      "icon": "🧰",
+      "icon": "tools",
       "title": "开源工具",
       "countUnit": "个项目"
     },
     "papers": {
-      "icon": "📄",
+      "icon": "papers",
       "title": "学术成果",
       "countUnit": "篇论文"
     },
     "links": {
-      "icon": "🧭",
+      "icon": "links",
       "title": "Elsewhere"
     }
   },
