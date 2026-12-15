@@ -2,7 +2,7 @@
   "_模板": [
     "【site.json】站点级内容：标签页标题、品牌、Hero、三个分区标题、Elsewhere 链接、页脚、情书页文案。改完保存并 push，约 1 分钟线上生效。",
     "• title 浏览器标签页标题｜brand 左上角名字",
-    "• hero.greeting / hero.name 是「Hi, I'm sagima」的前后两段；hero.links 是下方胶囊按钮 [{ label 左字, value 右侧高亮字, url }]",
+    "• hero.greeting / hero.name 是「Hi, I'm sagima」的前后两段；hero.links 是下方胶囊按钮 [{ label 左字, value 右侧高亮字（可省略，省略时整段按 label 显示）, url }]",
     "• hero.avatar / hero.photo 头像与生活照路径；换图可直接覆盖 assets 下同名文件，或改这里的路径",
     "• overview 左侧目录第一项的名称",
     "• sections 三个分区：icon 线性图标名（tools 扳手 / papers 文稿 / links 指南针，也可填任意 emoji）｜title 标题｜countUnit 数量单位（tools/papers 有，links 不写就不显示数量）",
@@ -27,6 +27,10 @@
         "label": "技术博客",
         "value": "CSDN",
         "url": "https://sagima.blog.csdn.net"
+      },
+      {
+        "label": "全媒体资源共享",
+        "url": "https://sagima.flowus.cn/"
       }
     ],
     "avatar": "assets/avatar.png",
