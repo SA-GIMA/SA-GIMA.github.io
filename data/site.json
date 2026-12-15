@@ -1,0 +1,88 @@
+{
+  "_模板": [
+    "【site.json】站点级内容：标签页标题、品牌、Hero、三个分区标题、Elsewhere 链接、页脚、情书页文案。改完保存并 push，约 1 分钟线上生效。",
+    "• title 浏览器标签页标题｜brand 左上角名字",
+    "• hero.greeting / hero.name 是「Hi, I'm sagima」的前后两段；hero.links 是下方胶囊按钮 [{ label 左字, value 右侧高亮字, url }]",
+    "• hero.avatar / hero.photo 头像与生活照路径；换图可直接覆盖 assets 下同名文件，或改这里的路径",
+    "• overview 左侧目录第一项的名称",
+    "• sections 三个分区：icon 图标｜title 标题｜countUnit 数量单位（tools/papers 有，links 不写就不显示数量）",
+    "• elsewhere 页面底部 Elsewhere 卡片：[{ name 平台名, url 链接 }]",
+    "• footer 版权行文字｜tocFooter 左侧目录底部小字",
+    "• letters 情书页（正文在 data/letters.md，不在这里）：pageTitle 大标题｜intro 标题下那段话（\\n 可换行）｜hint 灰色小字提示｜footer 页脚两行",
+    "• 以 _ 开头的字段（本 _模板）是说明，程序会跳过，留着不用删"
+  ],
+  "title": "sagima · 工具与作品",
+  "brand": "sagima",
+  "overview": "概览",
+  "hero": {
+    "greeting": "Hi, I'm",
+    "name": "sagima",
+    "links": [
+      {
+        "label": "GitHub",
+        "value": "@SA-GIMA",
+        "url": "https://github.com/SA-GIMA"
+      },
+      {
+        "label": "技术博客",
+        "value": "CSDN",
+        "url": "https://sagima.blog.csdn.net"
+      }
+    ],
+    "avatar": "assets/avatar.png",
+    "photo": "assets/photo.png"
+  },
+  "sections": {
+    "tools": {
+      "icon": "🧰",
+      "title": "开源工具",
+      "countUnit": "个项目"
+    },
+    "papers": {
+      "icon": "📄",
+      "title": "学术成果",
+      "countUnit": "篇论文"
+    },
+    "links": {
+      "icon": "🧭",
+      "title": "Elsewhere"
+    }
+  },
+  "elsewhere": [
+    {
+      "name": "GitHub",
+      "url": "https://github.com/SA-GIMA"
+    },
+    {
+      "name": "CSDN",
+      "url": "https://sagima.blog.csdn.net"
+    },
+    {
+      "name": "牛客",
+      "url": "https://www.nowcoder.com/users/908996874"
+    },
+    {
+      "name": "小红书",
+      "url": "https://www.xiaohongshu.com/user/profile/57a121165e87e70e0b1107a8"
+    },
+    {
+      "name": "小红书·生活号",
+      "url": "https://www.xiaohongshu.com/user/profile/5fb3a630000000000101fc03"
+    },
+    {
+      "name": "微博",
+      "url": "https://weibo.com/u/5336500487"
+    }
+  ],
+  "footer": "© 2026 sagima · Built with ♥ and GitHub Pages",
+  "tocFooter": "SA-GIMA · 2026",
+  "letters": {
+    "pageTitle": "写给你的情书",
+    "intro": "近来更新频繁，质量却高不上去，大概是遇到了真爱，我的爱人LY是超级棒的一个女孩子，她给不了我创作需要的苦难和悲剧，所以写不出来就写不出来吧。",
+    "hint": "· 按题目长度排了序，慢慢发现吧 ·",
+    "footer": [
+      "有些是写给你的。",
+      "—— 2023 · 2026"
+    ]
+  }
+}

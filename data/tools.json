@@ -1,0 +1,216 @@
+{
+  "_模板": [
+    "【tools.json】首页「开源工具」数据。改完保存；push 后约 1 分钟线上生效。",
+    "groups 数组按顺序展示，每个分组：id 英文短名（唯一，改了旧锚点会失效）｜name 分组名｜items 项目数组。",
+    "筛选条、左侧目录、每组「N 项」、分区「N 个项目」数量全都自动统计，不需要手改别处。",
+    "项目字段：name* 名称｜url* 链接｜desc* 描述｜tags 标签数组｜lang 语言｜when 时间或备注｜star 星标数｜langTone 圆点色",
+    "  （带 * 必填，其余可省略；langTone 填 \"purple\" 可换紫色圆点）",
+    "tags 写法：[\"形态\", \"技术:purple\"] —— 默认蓝色，可加 :purple 或 :gold 换色；star 填数字会自动显示金色 ★。",
+    "desc 里加链接写 [文字](网址)；支持 **粗体** 和 `行内代码`；不要写 HTML 标签。",
+    "自检：字段之间用英文逗号，最后一项后面不加逗号；格式写错时页面顶部会出现提示，写明哪个文件、哪一项。",
+    "增删项目只动对应分组的 items 数组；删整组则连最外层 { id, name, items } 一起删（注意逗号）。"
+  ],
+  "_示例": {
+    "id": "demo",
+    "name": "示例分组（程序会忽略本 _示例）",
+    "items": [
+      {
+        "name": "项目名",
+        "url": "https://github.com/SA-GIMA/xxx",
+        "desc": "一句话说明，可带 [链接](https://example.com) 和 **重点**。",
+        "tags": [
+          "形态",
+          "技术:purple"
+        ],
+        "lang": "Python",
+        "when": "2026.12"
+      }
+    ]
+  },
+  "groups": [
+    {
+      "id": "hardware",
+      "name": "硬件与逆向",
+      "items": [
+        {
+          "name": "work100-mac",
+          "url": "https://github.com/SA-GIMA/work100-mac",
+          "desc": "元气方糖 Work100 键盘的 macOS 中文控制台。逆向 Windows 官方驱动 HID 协议，纯 Python + 网页面板，双击即用：灯效 / 改键 / 宏 / 电量。",
+          "tags": [
+            "桌面面板",
+            "HID 协议:purple"
+          ],
+          "lang": "Python",
+          "when": "2026.11"
+        },
+        {
+          "name": "trackpad-inspector",
+          "url": "https://github.com/SA-GIMA/trackpad-inspector",
+          "desc": "macOS 触控板原始多点触控数据采集与实时可视化：逐帧读取每根手指的坐标、速度、接触状态，浏览器仪表盘实时呈现，无需辅助功能权限。",
+          "tags": [
+            "浏览器仪表盘",
+            "零依赖:purple"
+          ],
+          "lang": "HTML",
+          "when": "2026.11"
+        },
+        {
+          "name": "TNT-Go-Battery-Monitor",
+          "url": "https://github.com/SA-GIMA/TNT-Go-Battery-Monitor",
+          "desc": "基于 Python 通过串口读取 TNT Go 有线版便携屏幕的电池电量信息。",
+          "tags": [
+            "串口读取",
+            "便携屏:purple"
+          ],
+          "lang": "Python",
+          "when": "2026.04"
+        }
+      ]
+    },
+    {
+      "id": "image",
+      "name": "图像与视频",
+      "items": [
+        {
+          "name": "Compositor_CN",
+          "url": "https://github.com/SA-GIMA/Compositor_CN",
+          "desc": "开源图像编辑器 Compositor 的中文深度汉化个人版，围绕 Photoshop 式合成与后期流程，界面深度汉化并与上游版本保持同步。",
+          "tags": [
+            "深度汉化",
+            "macOS:purple"
+          ],
+          "lang": "Swift",
+          "when": "含 Releases",
+          "langTone": "purple",
+          "star": 6
+        },
+        {
+          "name": "time-slice-photo-composer",
+          "url": "https://github.com/SA-GIMA/time-slice-photo-composer",
+          "desc": "浏览器端延时摄影「时间切片」合成工具：扇形 / 线性 / 极坐标径向三种拼接模式，图片处理全程本地完成不上传。",
+          "tags": [
+            "单文件 HTML",
+            "本地处理:purple"
+          ],
+          "lang": "HTML",
+          "when": "2026.06",
+          "star": 1
+        },
+        {
+          "name": "ImageCompressor",
+          "url": "https://github.com/SA-GIMA/ImageCompressor",
+          "desc": "基于 Electron 的本地图片压缩工具，支持批量压缩、格式转换和多种压缩参数设置。",
+          "tags": [
+            "Electron",
+            "批量压缩:purple"
+          ],
+          "lang": "JavaScript",
+          "when": "2026.03"
+        },
+        {
+          "name": "video2gif",
+          "url": "https://github.com/SA-GIMA/video2gif-js",
+          "desc": "本地运行的视频转 GIF 工具，浏览器操作，支持参数调节与批量转换。三版并存：[mac](https://github.com/SA-GIMA/video2gif-mac) / [win](https://github.com/SA-GIMA/video2gif-win) / [js](https://github.com/SA-GIMA/video2gif-js)（Node.js 重写）。",
+          "tags": [
+            "三端迭代",
+            "批量转换:purple"
+          ],
+          "lang": "HTML / JS",
+          "when": "2026.03"
+        },
+        {
+          "name": "doubao-no-watermarking",
+          "url": "https://github.com/SA-GIMA/doubao-no-watermarking",
+          "desc": "豆包分享链接解析桌面封装：提取图片 / 视频无水印资源，支持打包为 macOS .app 与 Windows .exe，也可作为 API 服务接入工具链。",
+          "tags": [
+            "桌面封装",
+            "API 服务:purple"
+          ],
+          "lang": "HTML / Python",
+          "when": "2026.04"
+        }
+      ]
+    },
+    {
+      "id": "ai",
+      "name": "AI 与 MCP",
+      "items": [
+        {
+          "name": "jimeng-mcp-server",
+          "url": "https://github.com/SA-GIMA/jimeng-mcp-server",
+          "desc": "在 Cursor 中调用即梦 4.0 AI 图像生成 API 的 MCP 服务器。",
+          "tags": [
+            "MCP 服务",
+            "图像生成:purple"
+          ],
+          "lang": "JavaScript",
+          "when": "2026.02"
+        },
+        {
+          "name": "jimeng-video-mcp-server",
+          "url": "https://github.com/SA-GIMA/jimeng-video-mcp-server",
+          "desc": "调用即梦 AI 视频 3.0 720P 生成 API：输入首帧画面和提示词，生成视频。",
+          "tags": [
+            "MCP 服务",
+            "视频生成:purple"
+          ],
+          "lang": "JavaScript",
+          "when": "2026.02",
+          "langTone": "purple"
+        },
+        {
+          "name": "leetcode-master",
+          "url": "https://github.com/SA-GIMA/leetcode-master",
+          "desc": "自定义 Skill：LeetCode 热题 100 考点速查，交互式定制原创 LeetCode 风格算法题。",
+          "tags": [
+            "Skill",
+            "算法学习:purple"
+          ],
+          "lang": "Markdown",
+          "when": "2026.03"
+        }
+      ]
+    },
+    {
+      "id": "system",
+      "name": "系统与数据",
+      "items": [
+        {
+          "name": "openclaw-scanner",
+          "url": "https://github.com/SA-GIMA/openclaw-scanner-sagima",
+          "desc": "扫描公司局域网，检测员工设备上是否有暴露的 OpenClaw 实例，防止安全风险。",
+          "tags": [
+            "内网巡检",
+            "安全:purple"
+          ],
+          "lang": "HTML",
+          "when": "2026.03"
+        },
+        {
+          "name": "competitive-report-studio",
+          "url": "https://github.com/SA-GIMA/competitive-report-studio",
+          "desc": "面向中文互联网场景的自动竞品分析报告系统骨架。",
+          "tags": [
+            "自动化报告",
+            "v3.0:purple"
+          ],
+          "lang": "TypeScript",
+          "when": "2026.05",
+          "langTone": "purple"
+        },
+        {
+          "name": "西瓜书习题解答",
+          "url": "https://github.com/SA-GIMA/MachineLearning_Zhouzhihua_ProblemSets",
+          "desc": "周志华《机器学习》课后习题个人解答，各算法均以 numpy 和 pandas 实现了一遍。",
+          "tags": [
+            "numpy 实现",
+            "fork:purple"
+          ],
+          "lang": "Python",
+          "when": "2020 · 起点之作",
+          "langTone": "purple"
+        }
+      ]
+    }
+  ]
+}
