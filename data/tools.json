@@ -1,14 +1,16 @@
 {
   "_模板": [
     "【tools.json】首页「开源工具」数据。改完保存；push 后约 1 分钟线上生效。",
-    "groups 数组按顺序展示，每个分组：id 英文短名（唯一，改了旧锚点会失效）｜name 分组名｜items 项目数组。",
+    "组织方式：按时间排列，一年一个分组，组内按月份倒序（新的在前）。",
+    "groups 数组按顺序展示，每个分组：id 英文短名（唯一，如 2026 / 2020）｜name 分组名（如 2026 年）｜items 项目数组。",
     "筛选条、左侧目录、每组「N 项」、分区「N 个项目」数量全都自动统计，不需要手改别处。",
     "项目字段：name* 名称｜url* 链接｜desc* 描述｜tags 标签数组｜lang 语言｜when 时间或备注｜star 星标数｜langTone 圆点色",
     "  （带 * 必填，其余可省略；langTone 填 \"purple\" 可换紫色圆点）",
     "tags 写法：[\"形态\", \"技术:purple\"] —— 默认蓝色，可加 :purple 或 :gold 换色；star 填数字会自动显示金色 ★。",
+    "when 按年份分组后写月份即可（如 \"12月\"）；无确切日期的项目可写备注（如 \"含 Releases\"），排在对应年份组的末尾。",
     "desc 里加链接写 [文字](网址)；支持 **粗体** 和 `行内代码`；不要写 HTML 标签。",
     "自检：字段之间用英文逗号，最后一项后面不加逗号；格式写错时页面顶部会出现提示，写明哪个文件、哪一项。",
-    "增删项目只动对应分组的 items 数组；删整组则连最外层 { id, name, items } 一起删（注意逗号）。"
+    "新增项目：算出所属年份与月份，插入到对应年份组中月份倒序的正确位置。"
   ],
   "_示例": {
     "id": "demo",
@@ -23,15 +25,26 @@
           "技术:purple"
         ],
         "lang": "Python",
-        "when": "2026.12"
+        "when": "12月"
       }
     ]
   },
   "groups": [
     {
-      "id": "hardware",
-      "name": "硬件与逆向",
+      "id": "2026",
+      "name": "2026 年",
       "items": [
+        {
+          "name": "iHR Payslip Exporter",
+          "url": "https://github.com/SA-GIMA/ihr-payslip-exporter",
+          "desc": "在 iHR 系统「我的工资单 → 工资详情」页一键导出工资明细 Excel 的浏览器插件，Edge / Chrome 通用。",
+          "tags": [
+            "浏览器插件",
+            "Excel 导出:purple"
+          ],
+          "lang": "JavaScript",
+          "when": "12月"
+        },
         {
           "name": "work100-mac",
           "url": "https://github.com/SA-GIMA/work100-mac",
@@ -41,7 +54,7 @@
             "HID 协议:purple"
           ],
           "lang": "Python",
-          "when": "2026.11"
+          "when": "11月"
         },
         {
           "name": "trackpad-inspector",
@@ -52,7 +65,31 @@
             "零依赖:purple"
           ],
           "lang": "HTML",
-          "when": "2026.11"
+          "when": "11月"
+        },
+        {
+          "name": "time-slice-photo-composer",
+          "url": "https://github.com/SA-GIMA/time-slice-photo-composer",
+          "desc": "浏览器端延时摄影「时间切片」合成工具：扇形 / 线性 / 极坐标径向三种拼接模式，图片处理全程本地完成不上传。",
+          "tags": [
+            "单文件 HTML",
+            "本地处理:purple"
+          ],
+          "lang": "HTML",
+          "when": "6月",
+          "star": 1
+        },
+        {
+          "name": "competitive-report-studio",
+          "url": "https://github.com/SA-GIMA/competitive-report-studio",
+          "desc": "面向中文互联网场景的自动竞品分析报告系统骨架。",
+          "tags": [
+            "自动化报告",
+            "v3.0:purple"
+          ],
+          "lang": "TypeScript",
+          "when": "5月",
+          "langTone": "purple"
         },
         {
           "name": "TNT-Go-Battery-Monitor",
@@ -63,14 +100,86 @@
             "便携屏:purple"
           ],
           "lang": "Python",
-          "when": "2026.04"
-        }
-      ]
-    },
-    {
-      "id": "image",
-      "name": "图像与视频",
-      "items": [
+          "when": "4月"
+        },
+        {
+          "name": "doubao-no-watermarking",
+          "url": "https://github.com/SA-GIMA/doubao-no-watermarking",
+          "desc": "豆包分享链接解析桌面封装：提取图片 / 视频无水印资源，支持打包为 macOS .app 与 Windows .exe，也可作为 API 服务接入工具链。",
+          "tags": [
+            "桌面封装",
+            "API 服务:purple"
+          ],
+          "lang": "HTML / Python",
+          "when": "4月"
+        },
+        {
+          "name": "ImageCompressor",
+          "url": "https://github.com/SA-GIMA/ImageCompressor",
+          "desc": "基于 Electron 的本地图片压缩工具，支持批量压缩、格式转换和多种压缩参数设置。",
+          "tags": [
+            "Electron",
+            "批量压缩:purple"
+          ],
+          "lang": "JavaScript",
+          "when": "3月"
+        },
+        {
+          "name": "video2gif",
+          "url": "https://github.com/SA-GIMA/video2gif-js",
+          "desc": "本地运行的视频转 GIF 工具，浏览器操作，支持参数调节与批量转换。三版并存：[mac](https://github.com/SA-GIMA/video2gif-mac) / [win](https://github.com/SA-GIMA/video2gif-win) / [js](https://github.com/SA-GIMA/video2gif-js)（Node.js 重写）。",
+          "tags": [
+            "三端迭代",
+            "批量转换:purple"
+          ],
+          "lang": "HTML / JS",
+          "when": "3月"
+        },
+        {
+          "name": "leetcode-master",
+          "url": "https://github.com/SA-GIMA/leetcode-master",
+          "desc": "自定义 Skill：LeetCode 热题 100 考点速查，交互式定制原创 LeetCode 风格算法题。",
+          "tags": [
+            "Skill",
+            "算法学习:purple"
+          ],
+          "lang": "Markdown",
+          "when": "3月"
+        },
+        {
+          "name": "openclaw-scanner",
+          "url": "https://github.com/SA-GIMA/openclaw-scanner-sagima",
+          "desc": "扫描公司局域网，检测员工设备上是否有暴露的 OpenClaw 实例，防止安全风险。",
+          "tags": [
+            "内网巡检",
+            "安全:purple"
+          ],
+          "lang": "HTML",
+          "when": "3月"
+        },
+        {
+          "name": "jimeng-mcp-server",
+          "url": "https://github.com/SA-GIMA/jimeng-mcp-server",
+          "desc": "在 Cursor 中调用即梦 4.0 AI 图像生成 API 的 MCP 服务器。",
+          "tags": [
+            "MCP 服务",
+            "图像生成:purple"
+          ],
+          "lang": "JavaScript",
+          "when": "2月"
+        },
+        {
+          "name": "jimeng-video-mcp-server",
+          "url": "https://github.com/SA-GIMA/jimeng-video-mcp-server",
+          "desc": "调用即梦 AI 视频 3.0 720P 生成 API：输入首帧画面和提示词，生成视频。",
+          "tags": [
+            "MCP 服务",
+            "视频生成:purple"
+          ],
+          "lang": "JavaScript",
+          "when": "2月",
+          "langTone": "purple"
+        },
         {
           "name": "Compositor_CN",
           "url": "https://github.com/SA-GIMA/Compositor_CN",
@@ -83,121 +192,13 @@
           "when": "含 Releases",
           "langTone": "purple",
           "star": 6
-        },
-        {
-          "name": "time-slice-photo-composer",
-          "url": "https://github.com/SA-GIMA/time-slice-photo-composer",
-          "desc": "浏览器端延时摄影「时间切片」合成工具：扇形 / 线性 / 极坐标径向三种拼接模式，图片处理全程本地完成不上传。",
-          "tags": [
-            "单文件 HTML",
-            "本地处理:purple"
-          ],
-          "lang": "HTML",
-          "when": "2026.06",
-          "star": 1
-        },
-        {
-          "name": "ImageCompressor",
-          "url": "https://github.com/SA-GIMA/ImageCompressor",
-          "desc": "基于 Electron 的本地图片压缩工具，支持批量压缩、格式转换和多种压缩参数设置。",
-          "tags": [
-            "Electron",
-            "批量压缩:purple"
-          ],
-          "lang": "JavaScript",
-          "when": "2026.03"
-        },
-        {
-          "name": "video2gif",
-          "url": "https://github.com/SA-GIMA/video2gif-js",
-          "desc": "本地运行的视频转 GIF 工具，浏览器操作，支持参数调节与批量转换。三版并存：[mac](https://github.com/SA-GIMA/video2gif-mac) / [win](https://github.com/SA-GIMA/video2gif-win) / [js](https://github.com/SA-GIMA/video2gif-js)（Node.js 重写）。",
-          "tags": [
-            "三端迭代",
-            "批量转换:purple"
-          ],
-          "lang": "HTML / JS",
-          "when": "2026.03"
-        },
-        {
-          "name": "doubao-no-watermarking",
-          "url": "https://github.com/SA-GIMA/doubao-no-watermarking",
-          "desc": "豆包分享链接解析桌面封装：提取图片 / 视频无水印资源，支持打包为 macOS .app 与 Windows .exe，也可作为 API 服务接入工具链。",
-          "tags": [
-            "桌面封装",
-            "API 服务:purple"
-          ],
-          "lang": "HTML / Python",
-          "when": "2026.04"
         }
       ]
     },
     {
-      "id": "ai",
-      "name": "AI 与 MCP",
+      "id": "2020",
+      "name": "2020 年",
       "items": [
-        {
-          "name": "jimeng-mcp-server",
-          "url": "https://github.com/SA-GIMA/jimeng-mcp-server",
-          "desc": "在 Cursor 中调用即梦 4.0 AI 图像生成 API 的 MCP 服务器。",
-          "tags": [
-            "MCP 服务",
-            "图像生成:purple"
-          ],
-          "lang": "JavaScript",
-          "when": "2026.02"
-        },
-        {
-          "name": "jimeng-video-mcp-server",
-          "url": "https://github.com/SA-GIMA/jimeng-video-mcp-server",
-          "desc": "调用即梦 AI 视频 3.0 720P 生成 API：输入首帧画面和提示词，生成视频。",
-          "tags": [
-            "MCP 服务",
-            "视频生成:purple"
-          ],
-          "lang": "JavaScript",
-          "when": "2026.02",
-          "langTone": "purple"
-        },
-        {
-          "name": "leetcode-master",
-          "url": "https://github.com/SA-GIMA/leetcode-master",
-          "desc": "自定义 Skill：LeetCode 热题 100 考点速查，交互式定制原创 LeetCode 风格算法题。",
-          "tags": [
-            "Skill",
-            "算法学习:purple"
-          ],
-          "lang": "Markdown",
-          "when": "2026.03"
-        }
-      ]
-    },
-    {
-      "id": "system",
-      "name": "系统与数据",
-      "items": [
-        {
-          "name": "openclaw-scanner",
-          "url": "https://github.com/SA-GIMA/openclaw-scanner-sagima",
-          "desc": "扫描公司局域网，检测员工设备上是否有暴露的 OpenClaw 实例，防止安全风险。",
-          "tags": [
-            "内网巡检",
-            "安全:purple"
-          ],
-          "lang": "HTML",
-          "when": "2026.03"
-        },
-        {
-          "name": "competitive-report-studio",
-          "url": "https://github.com/SA-GIMA/competitive-report-studio",
-          "desc": "面向中文互联网场景的自动竞品分析报告系统骨架。",
-          "tags": [
-            "自动化报告",
-            "v3.0:purple"
-          ],
-          "lang": "TypeScript",
-          "when": "2026.05",
-          "langTone": "purple"
-        },
         {
           "name": "西瓜书习题解答",
           "url": "https://github.com/SA-GIMA/MachineLearning_Zhouzhihua_ProblemSets",
@@ -207,7 +208,7 @@
             "fork:purple"
           ],
           "lang": "Python",
-          "when": "2020 · 起点之作",
+          "when": "起点之作",
           "langTone": "purple"
         }
       ]
