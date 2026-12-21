@@ -11,7 +11,7 @@
     "• letters 情书页（正文在 data/letters.md，不在这里）：pageTitle 大标题｜intro 标题下那段话（\\n 可换行）｜hint 灰色小字提示｜footer 页脚两行",
     "• 以 _ 开头的字段（本 _模板）是说明，程序会跳过，留着不用删"
   ],
-  "title": "sagima · 工具与作品",
+  "title": "SAGIMA个人主页",
   "brand": "sagima",
   "overview": "概览",
   "hero": {

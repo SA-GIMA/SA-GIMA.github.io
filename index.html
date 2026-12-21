@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>sagima · 工具与作品</title>
-<link rel="stylesheet" href="assets/fonts/fonts.css?v=3.3">
+<title>SAGIMA个人主页</title>
+<link rel="stylesheet" href="assets/fonts/fonts.css?v=3.4">
 <style>
   :root{
     --accent: #6ea8dc;          /* 柔和浅蓝 */
@@ -473,7 +473,7 @@
   </button>
 </div>
 
-<script src="assets/markdown.js?v=3.3"></script>
+<script src="assets/markdown.js?v=3.4"></script>
 <script>
 (function(){
   'use strict';
@@ -486,8 +486,8 @@
      PAGE_TIME：这一版的修改（发布）时间，北京时间，显示在页脚；悬停可看对应的 Unix 时间戳。
      fetch 时拼成 data/xxx.json?v=<页面版本>&t=<时间戳>：t 是每次打开页面的时间戳，
      避开浏览器/中转缓存，改完数据文件刷新即可看到新内容。 */
-  var PAGE_VER = '3.3';
-  var PAGE_TIME = '2026-12-15 16:02';
+  var PAGE_VER = '3.4';
+  var PAGE_TIME = '2026-12-21 13:45';
   var CACHE_Q = '?v=' + PAGE_VER + '&t=' + Date.now();
 
   function versionHtml(){
@@ -511,7 +511,7 @@
 
   /* ===== 兜底：site.json 读不到时页面仍能显示其余内容 ===== */
   var FALLBACK_SITE = {
-    title: 'sagima · 工具与作品', brand: 'sagima', overview: '概览',
+    title: 'SAGIMA个人主页', brand: 'sagima', overview: '概览',
     hero: { greeting: "Hi, I'm", name: 'sagima', links: [], avatar: 'assets/avatar.png', photo: 'assets/photo.png' },
     sections: {
       tools: { icon: 'tools', title: '开源工具', countUnit: '个项目' },
