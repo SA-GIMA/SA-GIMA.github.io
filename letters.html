@@ -4,15 +4,17 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>♥</title>
-<link rel="stylesheet" href="assets/fonts/fonts.css?v=3.4">
+<link rel="stylesheet" href="assets/fonts/fonts.css?v=3.5">
 <style>
   :root{
-    --accent: #6ea8dc;
-    --accent-2: #a89ae8;
-    --accent-soft: rgba(110,168,220,.14);
-    --accent2-soft: rgba(168,154,232,.14);
+    /* 浅色强调色用深色文字版：玻璃底上 ≥4.5:1（2026-12-22 apple-design 审查后调整） */
+    --accent: #376fb2;
+    --accent-2: #7163c0;
+    --accent-soft: rgba(55,111,178,.14);
+    --accent2-soft: rgba(113,99,192,.14);
     --glass-bg: rgba(255,255,255,.55);
     --glass-bg-2: rgba(255,255,255,.38);
+    --card-bg: rgba(255,255,255,.92);      /* 内容层卡片：近实底，不用玻璃 */
     --glass-border: rgba(255,255,255,.65);
     --text: #2b3140;
     --text-sub: #6b7280;
@@ -29,6 +31,7 @@
     --accent2-soft: rgba(179,165,240,.16);
     --glass-bg: rgba(30,36,52,.55);
     --glass-bg-2: rgba(30,36,52,.36);
+    --card-bg: rgba(26,32,48,.92);
     --glass-border: rgba(255,255,255,.10);
     --text: #e3e8f2;
     --text-sub: #9aa5bd;
@@ -51,10 +54,10 @@
   }
   .wrap{max-width:820px;margin:0 auto;padding:0 22px 100px}
   .topbar{display:flex;justify-content:space-between;align-items:center;padding:26px 0 8px}
-  .back{font-size:13.5px;color:var(--text-sub);text-decoration:none;opacity:.6;transition:opacity .3s}
+  .back{font-size:0.8438rem;color:var(--text-sub);text-decoration:none;opacity:.6;transition:opacity .3s}
   .back:hover{opacity:1}
   .theme-toggle{
-    width:44px;height:44px;border-radius:50%;cursor:pointer;font-size:18px;display:grid;place-items:center;
+    width:44px;height:44px;border-radius:50%;cursor:pointer;font-size:1.125rem;display:grid;place-items:center;
     background:var(--glass-bg);border:1px solid var(--glass-border);
     backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
     box-shadow:var(--shadow-1);transition:transform .25s ease;
@@ -62,20 +65,21 @@
   .theme-toggle:hover{transform:translateY(-2px) scale(1.05)}
 
   .hero{text-align:center;margin-top:52px}
-  .hero .heart{font-size:44px;filter:drop-shadow(0 6px 14px rgba(168,154,232,.35))}
+  .hero .heart{font-size:2.75rem;filter:drop-shadow(0 6px 14px rgba(168,154,232,.35))}
   .hero h1{
     margin-top:14px;font-family:'Noto Serif SC L','Source Han Serif SC','Songti SC','STSong','SimSun',serif;
-    font-size:26px;font-weight:700;letter-spacing:.16em;text-indent:.16em;line-height:1.4;
+    font-size:1.625rem;font-weight:700;letter-spacing:.16em;text-indent:.16em;line-height:1.4;
   }
   .hero p{
-    margin-top:16px;color:var(--text-sub);font-size:15px;line-height:2.15;letter-spacing:.02em;white-space:pre-line;
+    margin-top:16px;color:var(--text-sub);font-size:0.9375rem;line-height:2.15;letter-spacing:.02em;white-space:pre-line;
     font-family:'Noto Serif SC L','Source Han Serif SC','Songti SC','STSong','SimSun',serif;
   }
-  .hero .hint{margin-top:18px;font-size:12.5px;color:var(--text-sub);opacity:.75}
+  .hero .hint{margin-top:18px;font-size:0.7813rem;color:var(--text-sub);opacity:.75}
 
   .tabs{display:flex;gap:10px;justify-content:center;margin:40px 0 26px;flex-wrap:wrap}
   .tab{
-    padding:9px 20px;border-radius:999px;font-size:13.5px;cursor:pointer;user-select:none;
+    padding:10px 22px;border-radius:999px;font-size:0.8438rem;cursor:pointer;user-select:none;
+    font-family:inherit;appearance:none;-webkit-appearance:none;
     background:var(--glass-bg-2);border:1px solid var(--glass-border);
     backdrop-filter:blur(12px);transition:all .25s ease;color:var(--text-sub);
   }
@@ -84,12 +88,12 @@
     color:var(--text);font-weight:600;box-shadow:var(--shadow-1);
   }
   .tab:hover{transform:translateY(-2px)}
+  .tab:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 
   .letters{display:flex;flex-direction:column;gap:14px}
   .letter{
     border-radius:20px;overflow:hidden;
-    background:var(--glass-bg);border:1px solid var(--glass-border);
-    backdrop-filter:blur(18px) saturate(1.25);-webkit-backdrop-filter:blur(18px) saturate(1.25);
+    background:var(--card-bg);border:1px solid var(--glass-border);
     box-shadow:var(--shadow-1);transition:box-shadow .3s ease;
   }
   .letter:hover{box-shadow:var(--shadow-2)}
@@ -97,25 +101,25 @@
     list-style:none;cursor:pointer;padding:18px 24px;
     display:flex;justify-content:space-between;align-items:center;gap:16px;
     font-family:'Noto Serif SC L','Source Han Serif SC','Songti SC','STSong','SimSun',serif;
-    font-size:16px;font-weight:700;letter-spacing:.08em;
+    font-size:1rem;font-weight:700;letter-spacing:.08em;
   }
   .letter summary::-webkit-details-marker{display:none}
-  .letter summary .arrow{color:var(--accent);font-size:12px;transition:transform .3s ease;flex-shrink:0}
+  .letter summary .arrow{color:var(--accent);font-size:0.75rem;transition:transform .3s ease;flex-shrink:0}
   .letter[open] summary .arrow{transform:rotate(90deg)}
   .letter .body{
-    padding:6px 28px 26px;font-size:15px;line-height:2.05;letter-spacing:.03em;color:var(--text);
+    padding:6px 28px 26px;font-size:0.9375rem;line-height:2.05;letter-spacing:.03em;color:var(--text);
     font-family:'Noto Serif SC L','Source Han Serif SC','Songti SC','STSong','SimSun',serif;
   }
   .letter .body p{margin-top:10px;white-space:pre-wrap}
   .letter .body p:first-child{margin-top:0}
 
-  footer{margin-top:70px;text-align:center;color:var(--text-sub);font-size:12.5px;opacity:.8;line-height:2}
+  footer{margin-top:70px;text-align:center;color:var(--text-sub);font-size:0.7813rem;opacity:.8;line-height:2}
 
   /* 页脚版本信息：v版本号 · 修改时间（悬停看 Unix 时间戳） */
   .foot-ver{
     margin-top:8px;
     font-family:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;
-    font-size:10.5px;letter-spacing:.04em;color:var(--text-sub);
+    font-size:0.6875rem;letter-spacing:.04em;color:var(--text-sub);
     font-variant-numeric:tabular-nums;opacity:.62;
   }
 
@@ -148,7 +152,7 @@
   }
 
   @media (max-width:640px){
-    .hero h1{font-size:20px}
+    .hero h1{font-size:1.25rem}
     .letter summary{padding:15px 18px}
     .letter .body{padding:2px 20px 20px}
   }
@@ -156,8 +160,8 @@
   /* ===== Markdown 渲染样式（letters.md 里的语法显示效果） ===== */
   .letter .body > :first-child{margin-top:0}
   .letter .body h3,.letter .body h4,.letter .body h5,.letter .body h6{margin:18px 0 6px;font-weight:650;letter-spacing:.5px;line-height:1.6}
-  .letter .body h3{font-size:16px}
-  .letter .body h4{font-size:15px}
+  .letter .body h3{font-size:1rem}
+  .letter .body h4{font-size:0.9375rem}
   .letter .body strong{font-weight:700;background:linear-gradient(transparent 64%,var(--accent-soft) 0);padding:0 1px}
   .letter .body em{font-style:italic}
   .letter .body del{opacity:.6;text-decoration:line-through}
@@ -165,7 +169,7 @@
   .letter .body a:hover{border-bottom-style:solid}
   .letter .body code{font-family:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;font-size:.85em;letter-spacing:0;padding:1px 6px;border-radius:6px;background:var(--accent-soft);color:var(--text)}
   .letter .body pre{margin:12px 0;padding:12px 16px;border-radius:14px;overflow-x:auto;background:var(--glass-bg-2);border:1px solid var(--glass-border);line-height:1.7}
-  .letter .body pre code{padding:0;background:none;font-size:13px;white-space:pre}
+  .letter .body pre code{padding:0;background:none;font-size:0.8125rem;white-space:pre}
   .letter .body blockquote{margin:12px 0;padding:8px 16px;border-left:3px solid var(--accent);border-radius:0 12px 12px 0;background:var(--accent-soft)}
   .letter .body blockquote p{margin-top:6px;white-space:normal}
   .letter .body blockquote p:first-child{margin-top:0}
@@ -176,11 +180,16 @@
   .letter .body li::marker{color:var(--accent)}
 
   /* 数据/文件读不到时的提示 */
-  .data-msg{margin-top:18px;padding:14px 18px;border-radius:16px;font-size:13px;line-height:1.85;
+  .data-msg{margin-top:18px;padding:14px 18px;border-radius:16px;font-size:0.8125rem;line-height:1.85;
     border:1px solid rgba(235,90,90,.42);background:rgba(235,90,90,.10);color:#b23b3b;
     backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
   html[data-theme="dark"] .data-msg{background:rgba(235,90,90,.13);color:#ffb3b3}
-  .data-msg code{font-family:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;font-size:12px;padding:1px 6px;border-radius:6px;background:rgba(0,0,0,.06)}
+  .data-msg code{font-family:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;font-size:0.75rem;padding:1px 6px;border-radius:6px;background:rgba(0,0,0,.06)}
+
+  /* ===== 尊重系统「减弱动态效果」设置 ===== */
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{transition:none!important;animation:none!important}
+  }
 </style>
 </head>
 <body>
@@ -188,7 +197,7 @@
 
   <div class="topbar">
     <a class="back" href="index.html">← 返回主页</a>
-    <button class="theme-toggle" id="themeBtn" title="切换深浅色">🌙</button>
+    <button class="theme-toggle" id="themeBtn" title="切换深浅色" aria-label="切换深浅色">🌙</button>
   </div>
 
   <div class="hero">
@@ -217,7 +226,7 @@
   </button>
 </div>
 
-<script src="assets/markdown.js?v=3.4"></script>
+<script src="assets/markdown.js?v=3.5"></script>
 <script>
 (function(){
   'use strict';
@@ -230,8 +239,8 @@
      PAGE_TIME：这一版的修改（发布）时间，北京时间，显示在页脚；悬停可看对应的 Unix 时间戳。
      fetch 时拼成 data/xxx?v=<页面版本>&t=<时间戳>：t 是每次打开页面的时间戳，
      避开浏览器/中转缓存，改完数据文件刷新即可看到新内容。 */
-  var PAGE_VER = '3.4';
-  var PAGE_TIME = '2026-12-21 13:45';
+  var PAGE_VER = '3.5';
+  var PAGE_TIME = '2026-12-22 14:20';
   var CACHE_Q = '?v=' + PAGE_VER + '&t=' + Date.now();
 
   function versionHtml(){
@@ -266,11 +275,12 @@
   }
   initFlyBtns();
 
-  /* ===== 主题切换 ===== */
+  /* ===== 主题切换（默认跟随系统深浅色，手动切换后写入 localStorage 覆盖） ===== */
   var btn = $('themeBtn');
   var root = document.documentElement;
   var saved = localStorage.getItem('theme');
-  if (saved) root.dataset.theme = saved;
+  if (saved) { root.dataset.theme = saved; }
+  else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) { root.dataset.theme = 'dark'; }
   btn.textContent = root.dataset.theme === 'dark' ? '☀️' : '🌙';
   btn.addEventListener('click', function(){
     var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
@@ -328,13 +338,18 @@
     tabs.innerHTML = '';
     if (state.group >= groups.length) state.group = 0;
     groups.forEach(function(g, i){
-      var t = document.createElement('div');
+      var t = document.createElement('button');
+      t.type = 'button';
       t.className = 'tab' + (i === state.group ? ' active' : '');
       t.textContent = g.name;
+      t.setAttribute('aria-pressed', i === state.group ? 'true' : 'false');
       t.onclick = function(){
         state.group = i;
         render(groups);
-        tabs.querySelectorAll('.tab').forEach(function(x, j){ x.classList.toggle('active', j === i); });
+        tabs.querySelectorAll('.tab').forEach(function(x, j){
+          x.classList.toggle('active', j === i);
+          x.setAttribute('aria-pressed', j === i ? 'true' : 'false');
+        });
       };
       tabs.appendChild(t);
     });
