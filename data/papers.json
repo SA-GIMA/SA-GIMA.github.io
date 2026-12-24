@@ -5,7 +5,7 @@
     "目录、「N 篇」数量自动统计。",
     "论文字段：year* 年份｜title* 标题｜url* 主链接（点标题跳转）｜tag* 期刊或会议小标签｜venue* 出处行｜links 底部链接按钮｜kind 年份下方小字",
     "  （* 必填；kind 可省或填 JOURNAL / CONFERENCE；links 每项 { label 按钮文字, url }）",
-    "可选字段：citations 被引次数（数字，显示「被引 N」徽标）｜impact 影响因子说明（如「IF 2.8 · JCR Q2」，显示为徽标）。",
+    "可选字段：citations 被引次数（数字；缺省或 0 不显示徽标）｜impact 影响因子说明（如「IF 2.8 · JCR Q2」，显示为徽标）。",
     "标题、出处按原样显示（不解析 Markdown）；缺必填字段的论文会被跳过并在页面顶部提示。"
   ],
   "_示例": {
@@ -93,7 +93,6 @@
           "title": "Point Cloud Registration Optimization Algorithm Based on Two-Level RANSAC and Improved GICP",
           "url": "https://ieeexplore.ieee.org/document/11160940",
           "venue": "2025 IEEE International Annual Conference on Complex Systems and Intelligent Science (CSIS-IAC), IEEE, 2025: 233-238",
-          "citations": 0,
           "links": [
             {
               "label": "IEEE Xplore",
