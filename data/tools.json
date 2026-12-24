@@ -35,6 +35,17 @@
       "name": "2026 年",
       "items": [
         {
+          "name": "aurora-noel",
+          "url": "https://github.com/SA-GIMA/aurora-noel",
+          "desc": "极光冬夜主题的三维圣诞祝福页「你好，小李子」：自研原生 JS UI + Three.js 圣诞树场景，含翻牌倒计时、音乐频谱灯串、回忆相册挂树与祝福定制。[在线使用](https://sa-gima.github.io/aurora-noel/)。",
+          "tags": [
+            "3D 场景",
+            "Three.js:purple"
+          ],
+          "lang": "JavaScript",
+          "when": "12月"
+        },
+        {
           "name": "iHR Payslip Exporter",
           "url": "https://github.com/SA-GIMA/ihr-payslip-exporter",
           "desc": "在 iHR 系统「我的工资单 → 工资详情」页一键导出工资明细 Excel 的浏览器插件，Edge / Chrome 通用。",
