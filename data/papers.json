@@ -5,6 +5,7 @@
     "目录、「N 篇」数量自动统计。",
     "论文字段：year* 年份｜title* 标题｜url* 主链接（点标题跳转）｜tag* 期刊或会议小标签｜venue* 出处行｜links 底部链接按钮｜kind 年份下方小字",
     "  （* 必填；kind 可省或填 JOURNAL / CONFERENCE；links 每项 { label 按钮文字, url }）",
+    "可选字段：citations 被引次数（数字，显示「被引 N」徽标）｜impact 影响因子说明（如「IF 2.8 · JCR Q2」，显示为徽标）。",
     "标题、出处按原样显示（不解析 Markdown）；缺必填字段的论文会被跳过并在页面顶部提示。"
   ],
   "_示例": {
@@ -39,6 +40,8 @@
           "title": "Adaptive Obstacle Avoidance Using Vision-Based Dynamic Prediction and Strategic Motion Planning",
           "url": "https://doi.org/10.1049/csy2.70034",
           "venue": "IET Cyber-Systems and Robotics, 2025, 7(1): e70034",
+          "citations": 2,
+          "impact": "IF 2.8 · JCR Q2",
           "links": [
             {
               "label": "DOI 10.1049/csy2.70034",
@@ -53,6 +56,8 @@
           "title": "Multiagent task allocation for dynamic intelligent space: auction and preemption with ontology knowledge graph",
           "url": "https://doi.org/10.1049/csy2.70013",
           "venue": "IET Cyber-Systems and Robotics, 2025, 7(1): e70013",
+          "citations": 3,
+          "impact": "IF 2.8 · JCR Q2",
           "links": [
             {
               "label": "DOI 10.1049/csy2.70013",
@@ -73,6 +78,7 @@
           "title": "CoBiTex-FTM: Multi-Head Attention and Full-Token Masking for Chinese Aircraft Maintenance Manuals NER",
           "url": "https://ieeexplore.ieee.org/document/10696266",
           "venue": "2024 6th International Conference on Electronic Engineering and Informatics (EEI), IEEE, 2024: 300-306",
+          "citations": 1,
           "links": [
             {
               "label": "IEEE Xplore",
@@ -87,6 +93,7 @@
           "title": "Point Cloud Registration Optimization Algorithm Based on Two-Level RANSAC and Improved GICP",
           "url": "https://ieeexplore.ieee.org/document/11160940",
           "venue": "2025 IEEE International Annual Conference on Complex Systems and Intelligent Science (CSIS-IAC), IEEE, 2025: 233-238",
+          "citations": 0,
           "links": [
             {
               "label": "IEEE Xplore",
@@ -107,6 +114,7 @@
           "title": "基于多头注意力和整词约束的飞机维修知识图谱构建技术研究",
           "url": "https://manu37.magtech.com.cn/hkzzjs/CN/Y2026/V69/I7/108",
           "venue": "航空制造技术, 2026, 69(7): 108-121",
+          "impact": "复合 IF 1.798（CNKI）",
           "links": [
             {
               "label": "期刊官网",
